@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adaptive Practice Test Engine — v1.0 POC</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --loop: #7c3aed;
+      --loop-bg: #f5f3ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      line-height: 1.55;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 26px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    h1, h2, h3 { margin-top: 0; }
+    h1 { font-size: 22px; margin-bottom: 6px; }
+    .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .between { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    button, .file-label {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, transform 0.05s;
+    }
+    button:hover, .file-label:hover { background: var(--primary-hover); }
+    button:active { transform: translateY(1px); }
+    button:disabled { background: #94a3b8; cursor: not-allowed; }
+    button.secondary, .file-label.secondary { background: #475569; }
+    button.secondary:hover, .file-label.secondary:hover { background: #334155; }
+    button.success { background: var(--success); }
+    button.success:hover { background: #047857; }
+    button.warn { background: var(--warn); }
+    button.warn:hover { background: #b45309; }
+    button.danger { background: var(--danger); }
+    button.danger:hover { background: #b91c1c; }
+    button.outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button.outline:hover { background: #f8fafc; }
+    select, input[type="text"], input[type="number"] {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .dropzone {
+      border: 2px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 26px;
+      text-align: center;
+      background: #f8fafc;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+    .dropzone:hover { border-color: var(--primary); background: #eff6ff; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .badge.main { background: #dbeafe; color: #1e40af; }
+    .badge.loop { background: var(--loop-bg); color: var(--loop); border: 1px solid #c4b5fd; }
+    .badge.meta { background: #e2e8f0; color: #334155; font-weight: 600; }
+    .badge.review { background: #fef3c7; color: #92400e; }
+    .timer-box {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+    .timer-box.paused { background: #f1f5f9; color: var(--muted); }
+    .progress-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .step-pill {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+    }
+    .step-pill.active { border-color: var(--primary); background: #eff6ff; color: var(--primary); }
+    .step-pill.completed { background: var(--success-bg); border-color: #6ee7b7; color: var(--success); }
+    .step-pill.skipped { background: var(--warn-bg); border-color: #fcd34d; color: var(--warn); }
+    .question-text {
+      font-size: 16px;
+      margin: 16px 0;
+      color: var(--text);
+      white-space: pre-line;
+    }
+    .q-image {
+      max-width: 100%;
+      max-height: 320px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 10px 0 16px;
+      display: block;
+    }
+    .options-list { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .option-item:hover:not(.locked) { border-color: var(--primary); background: #f8fafc; }
+    .option-item.selected { border-color: var(--primary); background: #eff6ff; }
+    .option-item.correct-opt { border-color: var(--success); background: var(--success-bg); }
+    .option-item.wrong-opt { border-color: var(--danger); background: var(--danger-bg); }
+    .option-item.locked { cursor: default; }
+    .opt-key {
+      font-weight: 700;
+      min-width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .feedback-box {
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 18px;
+      border: 1px solid var(--border);
+    }
+    .feedback-box.scen-b { background: var(--success-bg); border-color: #6ee7b7; }
+    .feedback-box.scen-c { background: #eff6ff; border-color: #93c5fd; }
+    .feedback-box.scen-d { background: var(--warn-bg); border-color: #fcd34d; }
+    .feedback-box.scen-e { background: var(--danger-bg); border-color: #fca5a5; }
+    .feedback-box.scen-a { background: #f8fafc; border-color: #cbd5e1; }
+    .diagnostic-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: rgba(255,255,255,0.8);
+      border-left: 3px solid var(--danger);
+      border-radius: 4px;
+      font-size: 13.5px;
+    }
+    .collapsible-panel {
+      margin-top: 12px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .action-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .action-group button { justify-content: flex-start; text-align: left; }
+    .boundary-box {
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1.5px solid #94a3b8;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 20px;
+    }
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      max-width: 460px;
+      width: 100%;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .stat-tile {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .stat-val { font-size: 22px; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { background: #f8fafc; }
+    .log-box {
+      max-height: 160px;
+      overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- SETUP SCREEN -->
+    <div id="setupView" class="card">
+      <h1>Adaptive Practice Test Engine <span class="badge meta">v1.0 POC</span></h1>
+      <div class="subtitle">
+        Select a subject and chapter to start your adaptive practice session. Questions adapt automatically to your accuracy and speed.
+      </div>
+
+      <div id="bankStatus" style="font-size:13px; color:var(--muted); padding:10px 12px; background:#f8fafc; border:1px solid var(--border); border-radius:8px; margin-bottom:14px;">
+        Loading question bank...
+      </div>
+
+      <details style="margin-bottom:14px; font-size:13px;">
+        <summary style="cursor:pointer; color:var(--muted); font-weight:600;">Teacher / Custom JSON Upload (Optional)</summary>
+        <div class="dropzone" id="dropzone" style="margin-top:10px;">
+          <strong>Drop <code>normalized_question_bank_v2.json</code> (or multiple JSON files) here</strong>
+          <div style="font-size:13px; color:var(--muted); margin-top:4px;">or click to browse files from your computer</div>
+          <input type="file" id="fileInput" accept=".json,application/json" multiple hidden />
+        </div>
+        <div class="row">
+          <button id="loadSampleBtn" class="outline" type="button">Load Built-in Demo Chapter</button>
+        </div>
+      </details>
+
+      <div id="chapterPickerBox" class="hidden" style="border-top:1px solid var(--border); padding-top:16px; margin-top:12px;">
+        <div class="row">
+          <div>
+            <label for="subjectSelect" style="display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px;">SUBJECT</label>
+            <select id="subjectSelect"></select>
+          </div>
+          <div style="flex:1; min-width:260px;">
+            <label for="chapterSelect" style="display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px;">CHAPTER (1 Starting Question per Unique Topic)</label>
+            <select id="chapterSelect" style="width:100%;"></select>
+          </div>
+          <div style="align-self:flex-end;">
+            <button id="startExerciseBtn" class="success" type="button">Start Practice Exercise</button>
+          </div>
+        </div>
+        <div id="chapterPreview" style="margin-top:12px; font-size:13px; color:var(--muted);"></div>
+      </div>
+    </div>
+
+    <!-- ACTIVE EXERCISE SCREEN -->
+    <div id="exerciseView" class="hidden">
+      <div class="card">
+        <div class="between">
+          <div>
+            <span id="modeBadge" class="badge main">MAIN EXERCISE</span>
+            <span id="chapterTitle" style="font-weight:700; margin-left:8px; font-size:15px;"></span>
+          </div>
+          <div class="row">
+            <div id="timerBox" class="timer-box">Time: 00:00</div>
+            <button id="persistentBtn" class="danger" type="button">End this exercise now</button>
+          </div>
+        </div>
+
+        <div id="progressStrip" class="progress-strip"></div>
+      </div>
+
+      <div class="card" id="questionCard">
+        <div class="between" style="border-bottom:1px solid var(--border); padding-bottom:10px;">
+          <div class="row" style="gap:8px;">
+            <span id="qCounter" style="font-weight:700; font-size:14px;"></span>
+            <span id="topicBadge" class="badge meta"></span>
+          </div>
+          <div class="row" style="gap:6px;">
+            <span id="diffBadge" class="badge meta"></span>
+            <span id="calcBadge" class="badge meta"></span>
+            <span id="idealTimeBadge" class="badge meta"></span>
+          </div>
+        </div>
+
+        <div id="reviewNotice" class="hidden" style="margin-top:12px; padding:10px 14px; background:#fefce8; border:1px solid #fde047; border-radius:8px; font-size:13px;">
+          <strong>Reviewing Main Exercise Question:</strong> You returned from the adaptive practice loop for this topic. Review your original attempt below or move to the next concept.
+        </div>
+
+        <div id="questionStem" class="question-text"></div>
+        <img id="questionImage" class="q-image hidden" alt="Question diagram" />
+
+        <!-- Single Choice Options -->
+        <div id="mcqContainer" class="options-list hidden"></div>
+
+        <!-- Integer Input -->
+        <div id="integerContainer" class="hidden" style="margin:16px 0;">
+          <label for="integerInput" style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;">Enter Numerical Answer:</label>
+          <input type="text" id="integerInput" placeholder="e.g. 42" style="width:220px; font-size:16px;" />
+        </div>
+
+        <!-- Pre-submit controls -->
+        <div id="submitRow" class="row" style="margin-top:16px;">
+          <button id="checkAnswerBtn" type="button">Check Answer</button>
+          <button id="skipBtn" class="outline" type="button">Skip Question</button>
+        </div>
+
+        <!-- Feedback & Scenario Action Buttons -->
+        <div id="feedbackContainer" class="hidden"></div>
+
+        <!-- Boundary Edge Case Message Box -->
+        <div id="boundaryContainer" class="boundary-box hidden"></div>
+      </div>
+
+      <!-- Engine Decision Trace (for POC verification) -->
+      <div class="card" style="padding:14px 20px;">
+        <details>
+          <summary style="cursor:pointer; font-size:13px; font-weight:700; color:var(--muted);">POC Rule Engine Trace & Thresholds</summary>
+          <div id="logBox" class="log-box"></div>
+        </details>
+      </div>
+    </div>
+
+    <!-- SUMMARY / COMPLETION SCREEN -->
+    <div id="summaryView" class="card hidden">
+      <h2 id="summaryHeading">Exercise Completed</h2>
+      <p id="summaryMessage" style="font-size:15px;"></p>
+
+      <div class="summary-grid" id="summaryStats"></div>
+
+      <h3>Topic-by-Topic Breakdown</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Topic</th>
+            <th>Main Status</th>
+            <th>Start Diff</th>
+            <th>Adaptive Qs Practiced</th>
+            <th>Outcome</th>
+          </tr>
+        </thead>
+        <tbody id="summaryTableBody"></tbody>
+      </table>
+
+      <div class="row" style="margin-top:20px;">
+        <button id="restartBtn" type="button">Choose Another Chapter</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EARLY EXIT CONFIRMATION MODAL -->
+  <div id="exitModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3>Exit Exercise?</h3>
+      <p>You have not completed the exercise. Still want to exit the exercise?</p>
+      <div class="row" style="justify-content:flex-end; margin-top:18px;">
+        <button id="confirmExitNo" class="outline" type="button">No</button>
+        <button id="confirmExitYes" class="danger" type="button">Yes</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Built-in Demo Chapter so user can test immediately with 1 click
+    const DEMO_BANK = [
+      {
+        qid: "demo_01",
+        question: "Find the focus of the parabola $y^2 = 12x$.",
+        questionImage: "",
+        answer: "B",
+        type: "single_choice",
+        subject: "Maths",
+        category: "jeeMains",
+        test_info: "demoSet",
+        exams: ["jee_main"],
+        difficulty: "easy",
+        version: "2.0",
+        taxonomy: { unit: "Coordinate Geometry", chapter: "Conic Sections (Demo)", topic: "Parabola", micro_concept: "Focus of Standard Parabola" },
+        adaptive_metrics: { difficulty_score: 2, calculation_intensity: "low", ideal_time_sec: 45 },
+        hints: ["Compare $y^2 = 12x$ with the standard form $y^2 = 4ax$.", "The focus of $y^2 = 4ax$ is at $(a, 0)$."],
+        options: [
+          { text: "$(0, 3)$", image: "", error_type: "concept_gap", diagnostic_note: "Placed the focus on the y-axis instead of the axis of symmetry (x-axis)." },
+          { text: "$(3, 0)$", image: "", error_type: "correct", diagnostic_note: "Correctly identified $4a = 12 \\implies a = 3$, giving focus $(3, 0)$." },
+          { text: "$(12, 0)$", image: "", error_type: "formula_error", diagnostic_note: "Used $4a$ instead of $a$ for the focal distance." },
+          { text: "$(-3, 0)$", image: "", error_type: "sign_error", diagnostic_note: "Used the directrix x-intercept instead of the focus." }
+        ],
+        explanation: { text: "Comparing $y^2 = 12x$ with $y^2 = 4ax$ gives $4a = 12 \\implies a = 3$. Hence the focus is $(3, 0)$.", image: "", key_formula: "$y^2 = 4ax \\implies \\text{Focus } (a, 0)$" }
+      },
+      {
+        qid: "demo_02",
+        question: "The vertex of the parabola $x^2 - 4x - 8y + 12 = 0$ is:",
+        questionImage: "",
+        answer: "A",
+        type: "single_choice",
+        subject: "Maths",
+        category: "jeeMains",
+        test_info: "demoSet",
+        exams: ["jee_main"],
+        difficulty: "easy",
+        version: "2.0",
+        taxonomy: { unit: "Coordinate Geometry", chapter: "Conic Sections (Demo)", topic: "Parabola", micro_concept: "Vertex of Shifted Parabola" },
+        adaptive_metrics: { difficulty_score: 4, calculation_intensity: "low", ideal_time_sec: 60 },
+        hints: ["Complete the square in $x$: $(x - 2)^2 = 8(y - 1)$."],
+        options: [
+          { text: "$(2, 1)$", image: "", error_type: "correct", diagnostic_note: "Correctly rewrote as $(x-2)^2 = 8(y-1)$ to read vertex $(2, 1)$." },
+          { text: "$(-2, -1)$", image: "", error_type: "sign_error", diagnostic_note: "Flipped the signs when reading $(h, k)$ from $(x-h)^2 = 4a(y-k)$." },
+          { text: "$(1, 2)$", image: "", error_type: "concept_gap", diagnostic_note: "Swapped the x and y coordinates of the vertex." },
+          { text: "$(2, -1)$", image: "", error_type: "sign_error", diagnostic_note: "Sign error on the y-coordinate of the vertex." }
+        ],
+        explanation: { text: "$x^2 - 4x + 4 = 8y - 8 \\implies (x - 2)^2 = 8(y - 1)$, so the vertex is $(2, 1)$.", image: "", key_formula: "$(x-h)^2 = 4a(y-k)$" }
+      },
+      {
+        qid: "demo_03",
+        question: "If the line $2x + y = k$ is tangent to the parabola $y^2 = 8x$, then $k$ equals:",
+        questionImage: "",
+        answer: "-1",
+        type: "integer",
+        subject: "Maths",
+        category: "jeeMains",
+        test_info: "demoSet",
+        exams: ["jee_main"],
+        difficulty: "medium",
+        version: "2.0",
+        taxonomy: { unit: "Coordinate Geometry", chapter: "Conic Sections (Demo)", topic: "Parabola", micro_concept: "Condition of Tangency" },
+        adaptive_metrics: { difficulty_score: 6, calculation_intensity: "medium", ideal_time_sec: 90 },
+        hints: ["Write the line in slope-intercept form $y = mx + c$ with $m = -2, c = k$.", "Apply the tangency condition $c = a/m$ where $a = 2$."],
+        options: [],
+        explanation: { text: "For $y^2 = 8x$, $a = 2$. Line $y = -2x + k$ has $m = -2, c = k$. Tangency requires $c = \\frac{a}{m} = \\frac{2}{-2} = -1$.", image: "", key_formula: "$c = \\frac{a}{m}$" }
+      },
+      {
+        qid: "demo_04",
+        question: "Let the shortest distance from $(a, 0)$, $a > 0$, to the parabola $y^2 = 4x$ be $4$. Then the value of $a$ is:",
+        questionImage: "",
+        answer: "5",
+        type: "integer",
+        subject: "Maths",
+        category: "jeeMains",
+        test_info: "demoSet",
+        exams: ["jee_main"],
+        difficulty: "hard",
+        version: "2.0",
+        taxonomy: { unit: "Coordinate Geometry", chapter: "Conic Sections (Demo)", topic: "Parabola", micro_concept: "Shortest Distance to Parabola" },
+        adaptive_metrics: { difficulty_score: 8, calculation_intensity: "high", ideal_time_sec: 120 },
+        hints: ["Minimize $D^2 = (x - a)^2 + 4x$ for $x \\ge 0$."],
+        options: [],
+        explanation: { text: "$D^2 = (x - a)^2 + 4x = (x - (a-2))^2 + 4a - 4$. For $a \\ge 2$, minimum $D^2 = 4a - 4 = 16 \\implies a = 5$.", image: "", key_formula: "$D^2(x) = (x - a)^2 + 4x$" }
+      },
+      {
+        qid: "demo_05",
+        question: "Find the eccentricity of the ellipse $\\frac{x^2}{25} + \\frac{y^2}{16} = 1$.",
+        questionImage: "",
+        answer: "C",
+        type: "single_choice",
+        subject: "Maths",
+        category: "jeeMains",
+        test_info: "demoSet",
+        exams: ["jee_main"],
+        difficulty: "easy",
+        version: "2.0",
+        taxonomy: { unit: "Coordinate Geometry", chapter: "Conic Sections (Demo)", topic: "Ellipse", micro_concept: "Eccentricity of Standard Ellipse" },
+        adaptive_metrics: { difficulty_score: 4, calculation_intensity: "low", ideal_time_sec: 45 },
+        hints: ["Use $b^2 = a^2(1 - e^2)$ with $a^2 = 25$ and $b^2 = 16$."],
+        options: [
+          { text: "$4/5$", image: "", error_type: "formula_error", diagnostic_note: "Computed $b/a$ instead of $\\sqrt{1 - b^2/a^2}$." },
+          { text: "$9/25$", image: "", error_type: "formula_error", diagnostic_note: "Found $e^2$ instead of $e$." },
+          { text: "$3/5$", image: "", error_type: "correct", diagnostic_note: "Correctly computed $e = \\sqrt{1 - 16/25} = 3/5$." },
+          { text: "$5/3$", image: "", error_type: "concept_gap", diagnostic_note: "Eccentricity of an ellipse must be strictly less than 1." }
+        ],
+        explanation: { text: "$e = \\sqrt{1 - \\frac{b^2}{a^2}} = \\sqrt{1 - \\frac{16}{25}} = \\frac{3}{5}$.", image: "", key_formula: "$e = \\sqrt{1 - \\frac{b^2}{a^2}}$" }
+      },
+      {
+        qid: "demo_06",
+        question: "The sum of the focal distances of any point on the ellipse $\\frac{x^2}{36} + \\frac{y^2}{20} = 1$ is:",
+        questionImage: "",
+        answer: "12",
+        type: "integer",
+        subject: "Maths",
+        category: "jeeMains",
+        test_info: "demoSet",
+        exams: ["jee_main"],
+        difficulty: "easy",
+        version: "2.0",
+        taxonomy: { unit: "Coordinate Geometry", chapter: "Conic Sections (Demo)", topic: "Ellipse", micro_concept: "Focal Distance Property" },
+        adaptive_metrics: { difficulty_score: 2, calculation_intensity: "low", ideal_time_sec: 40 },
+        hints: ["By definition of an ellipse, $PS + PS' = 2a$."],
+        options: [],
+        explanation: { text: "Here $a^2 = 36 \\implies a = 6$. Sum of focal distances $= 2a = 12$.", image: "", key_formula: "$PS + PS' = 2a$" }
+      }
+    ];
+
+    const CALC_RANK = { low: 1, medium: 2, high: 3 };
+
+    let questionBank = [];
+    let session = null;
+    let timerInterval = null;
+
+    const $ = id => document.getElementById(id);
+
+    function renderMath(el) {
+      if (window.renderMathInElement) {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const mins = String(Math.floor(s / 60)).padStart(2, "0");
+      const secs = String(s % 60).padStart(2, "0");
+      return `${mins}:${secs}`;
+    }
+
+    function logTrace(msg) {
+      const box = $("logBox");
+      const ts = new Date().toLocaleTimeString();
+      box.innerHTML += `<div>[${ts}] ${msg}</div>`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // --- FILE LOADING ---
+    const dropzone = $("dropzone");
+    const fileInput = $("fileInput");
+
+    dropzone.addEventListener("click", () => fileInput.click());
+    dropzone.addEventListener("dragover", e => { e.preventDefault(); dropzone.style.borderColor = "#2563eb"; });
+    dropzone.addEventListener("dragleave", () => { dropzone.style.borderColor = "#94a3b8"; });
+    dropzone.addEventListener("drop", e => {
+      e.preventDefault();
+      dropzone.style.borderColor = "#94a3b8";
+      handleFiles(e.dataTransfer.files);
+    });
+    fileInput.addEventListener("change", e => handleFiles(e.target.files));
+
+    $("loadSampleBtn").addEventListener("click", () => {
+      loadQuestions(DEMO_BANK, "Built-in Demo Chapter (6 questions, 2 topics)");
+    });
+
+    async function handleFiles(fileList) {
+      if (!fileList || !fileList.length) return;
+      let merged = [];
+      const seen = new Set();
+      let dupes = 0;
+
+      for (const file of fileList) {
+        try {
+          const text = (await file.text()).replace(/^\uFEFF/, "").trim();
+          const parsed = JSON.parse(text);
+          const arr = Array.isArray(parsed) ? parsed : (parsed.questions || []);
+          arr.forEach(q => {
+            const copy = JSON.parse(JSON.stringify(q));
+            if (seen.has(copy.qid)) {
+              dupes++;
+              copy.qid = `${copy.test_info || "file"}_${copy.qid}_${dupes}`;
+            }
+            seen.add(copy.qid);
+            merged.push(copy);
+          });
+        } catch (err) {
+          alert(`Failed to parse ${file.name}: ${err.message}`);
+          return;
+        }
+      }
+      loadQuestions(merged, `${fileList.length} file(s) loaded (${merged.length} questions)`);
+    }
+
+    function loadQuestions(arr, label) {
+      questionBank = arr;
+      $("bankStatus").innerHTML = `<strong>Loaded:</strong> ${label}`;
+      populateChapterDropdowns();
+    }
+
+    function populateChapterDropdowns() {
+      const subjects = [...new Set(questionBank.map(q => q.subject || "General"))].sort();
+      const subjSel = $("subjectSelect");
+      subjSel.innerHTML = subjects.map(s => `<option value="${s}">${s}</option>`).join("");
+      subjSel.onchange = updateChapterList;
+      updateChapterList();
+      $("chapterPickerBox").classList.remove("hidden");
+    }
+
+    function updateChapterList() {
+      const subj = $("subjectSelect").value;
+      const inSubj = questionBank.filter(q => (q.subject || "General") === subj);
+      const chapMap = new Map();
+
+      inSubj.forEach(q => {
+        const chap = (q.taxonomy && q.taxonomy.chapter) ? q.taxonomy.chapter : "Uncategorized";
+        const top = (q.taxonomy && q.taxonomy.topic) ? q.taxonomy.topic : "General";
+        if (!chapMap.has(chap)) chapMap.set(chap, { count: 0, topics: new Set() });
+        chapMap.get(chap).count++;
+        chapMap.get(chap).topics.add(top);
+      });
+
+      const chapSel = $("chapterSelect");
+      const sortedChaps = [...chapMap.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+      chapSel.innerHTML = sortedChaps.map(([chap, info]) =>
+        `<option value="${chap.replace(/"/g, "&quot;")}">${chap} (${info.topics.size} topics, ${info.count} Qs)</option>`
+      ).join("");
+
+      chapSel.onchange = updateChapterPreview;
+      updateChapterPreview();
+    }
+
+    function updateChapterPreview() {
+      const subj = $("subjectSelect").value;
+      const chap = $("chapterSelect").value;
+      const qs = questionBank.filter(q => (q.subject || "General") === subj && (q.taxonomy?.chapter || "Uncategorized") === chap);
+      const topics = [...new Set(qs.map(q => q.taxonomy?.topic || "General"))];
+      $("chapterPreview").innerHTML = `Main Exercise will contain <strong>${topics.length} starting question(s)</strong> across topics: <em>${topics.join(", ")}</em>.`;
+    }
+
+    // --- SESSION INITIALIZATION ---
+    $("startExerciseBtn").addEventListener("click", () => {
+      const subj = $("subjectSelect").value;
+      const chap = $("chapterSelect").value;
+      const pool = questionBank.filter(q => (q.subject || "General") === subj && (q.taxonomy?.chapter || "Uncategorized") === chap);
+
+      // Group by unique topic and pick baseline question closest to difficulty_score = 4, tie-break low calc intensity
+      const byTopic = new Map();
+      pool.forEach(q => {
+        const t = q.taxonomy?.topic || "General";
+        if (!byTopic.has(t)) byTopic.set(t, []);
+        byTopic.get(t).push(q);
+      });
+
+      const mainExercise = [];
+      const seenQids = new Set();
+
+      byTopic.forEach((qs, topic) => {
+        const sorted = [...qs].sort((a, b) => {
+          const da = Math.abs((a.adaptive_metrics?.difficulty_score ?? 4) - 4);
+          const db = Math.abs((b.adaptive_metrics?.difficulty_score ?? 4) - 4);
+          if (da !== db) return da - db;
+          const ca = CALC_RANK[a.adaptive_metrics?.calculation_intensity || "medium"] || 2;
+          const cb = CALC_RANK[b.adaptive_metrics?.calculation_intensity || "medium"] || 2;
+          return ca - cb;
+        });
+        const chosen = sorted[0];
+        seenQids.add(chosen.qid);
+        mainExercise.push({
+          topic,
+          question: chosen,
+          status: "unattempted", // unattempted | skipped | completed
+          userAnswer: null,
+          isCorrect: null,
+          timeTaken: 0,
+          scenario: null,
+          adaptiveHistory: [],
+          outcomeNote: "Pending"
+        });
+      });
+
+      session = {
+        subject: subj,
+        chapter: chap,
+        pool,
+        mainExercise,
+        mainIndex: 0,
+        mode: "MAIN", // MAIN | ADAPTIVE_LOOP
+        currentQuestion: mainExercise[0].question,
+        isReviewingMain: false,
+        seenQids,
+        timerStart: Date.now(),
+        elapsedSec: 0,
+        timerPaused: false
+      };
+
+      $("logBox").innerHTML = "";
+      logTrace(`Started [${subj}] ${chap} with ${mainExercise.length} Main Exercise topics.`);
+
+      $("setupView").classList.add("hidden");
+      $("summaryView").classList.add("hidden");
+      $("exerciseView").classList.remove("hidden");
+
+      startStopwatch();
+      renderCurrentQuestion();
+    });
+
+    function startStopwatch() {
+      clearInterval(timerInterval);
+      session.timerStart = Date.now();
+      session.elapsedSec = 0;
+      session.timerPaused = false;
+      $("timerBox").classList.remove("paused");
+      $("timerBox").textContent = "Time: 00:00";
+
+      timerInterval = setInterval(() => {
+        if (!session.timerPaused) {
+          session.elapsedSec = Math.floor((Date.now() - session.timerStart) / 1000);
+          $("timerBox").textContent = `Time: ${formatTime(session.elapsedSec)}`;
+        }
+      }, 250);
+    }
+
+    function pauseStopwatch() {
+      if (!session.timerPaused) {
+        session.elapsedSec = Math.max(1, Math.round((Date.now() - session.timerStart) / 1000));
+        session.timerPaused = true;
+        $("timerBox").classList.add("paused");
+        $("timerBox").textContent = `Time: ${formatTime(session.elapsedSec)} (Paused)`;
+      }
+    }
+
+    function renderProgressStrip() {
+      const strip = $("progressStrip");
+      strip.innerHTML = session.mainExercise.map((item, idx) => {
+        let cls = "step-pill";
+        if (idx === session.mainIndex) cls += " active";
+        else if (item.status === "completed") cls += " completed";
+        else if (item.status === "skipped") cls += " skipped";
+        return `<span class="${cls}">Q${idx + 1}: ${item.topic}</span>`;
+      }).join("");
+    }
+
+    function renderCurrentQuestion() {
+      const q = session.currentQuestion;
+      const mItem = session.mainExercise[session.mainIndex];
+      const diff = q.adaptive_metrics?.difficulty_score ?? 4;
+      const calc = q.adaptive_metrics?.calculation_intensity ?? "medium";
+      const ideal = q.adaptive_metrics?.ideal_time_sec ?? 60;
+
+      // Mode & Persistent Button
+      if (session.mode === "MAIN") {
+        $("modeBadge").className = "badge main";
+        $("modeBadge").textContent = "MAIN EXERCISE";
+        $("persistentBtn").className = "danger";
+        $("persistentBtn").textContent = "End this exercise now";
+        $("qCounter").textContent = `Main Question ${session.mainIndex + 1} of ${session.mainExercise.length}`;
+      } else {
+        $("modeBadge").className = "badge loop";
+        $("modeBadge").textContent = `ADAPTIVE LOOP (Practice #${mItem.adaptiveHistory.length + 1})`;
+        $("persistentBtn").className = "secondary";
+        $("persistentBtn").textContent = "Return to main exercise sheet";
+        $("qCounter").textContent = `Adaptive Practice on Topic (${session.mainIndex + 1}/${session.mainExercise.length})`;
+      }
+
+      $("chapterTitle").textContent = `${session.subject} › ${session.chapter}`;
+      $("topicBadge").textContent = `Topic: ${q.taxonomy?.topic || "General"}`;
+      $("diffBadge").textContent = `Difficulty: ${diff}/10`;
+      $("calcBadge").textContent = `Calc: ${calc}`;
+      $("idealTimeBadge").textContent = `Ideal Time: ${ideal}s`;
+
+      renderProgressStrip();
+
+      // Stem & Image
+      $("questionStem").innerHTML = q.question;
+      if (q.questionImage && q.questionImage.trim() !== "") {
+        $("questionImage").src = q.questionImage;
+        $("questionImage").classList.remove("hidden");
+      } else {
+        $("questionImage").classList.add("hidden");
+      }
+
+      // Reset containers
+      $("feedbackContainer").classList.add("hidden");
+      $("feedbackContainer").innerHTML = "";
+      $("boundaryContainer").classList.add("hidden");
+      $("boundaryContainer").innerHTML = "";
+
+      if (session.isReviewingMain) {
+        $("reviewNotice").classList.remove("hidden");
+        $("submitRow").classList.add("hidden");
+        renderInputs(q, true, mItem.userAnswer);
+        renderReviewState(mItem);
+      } else {
+        $("reviewNotice").classList.add("hidden");
+        $("submitRow").classList.remove("hidden");
+        $("skipBtn").style.display = session.mode === "MAIN" ? "inline-flex" : "none";
+        renderInputs(q, false, null);
+        startStopwatch();
+      }
+
+      renderMath($("questionCard"));
+    }
+
+    function renderInputs(q, locked, savedAnswer) {
+      const mcq = $("mcqContainer");
+      const intBox = $("integerContainer");
+      mcq.innerHTML = "";
+
+      if (q.type === "integer") {
+        mcq.classList.add("hidden");
+        intBox.classList.remove("hidden");
+        const inp = $("integerInput");
+        inp.value = savedAnswer !== null ? savedAnswer : "";
+        inp.disabled = locked;
+      } else {
+        intBox.classList.add("hidden");
+        mcq.classList.remove("hidden");
+        const letters = ["A", "B", "C", "D"];
+        (q.options || []).forEach((opt, idx) => {
+          const letter = letters[idx];
+          const div = document.createElement("div");
+          div.className = "option-item" + (locked ? " locked" : "");
+          div.dataset.letter = letter;
+          if (savedAnswer === letter) div.classList.add("selected");
+          if (locked) {
+            if (letter === q.answer) div.classList.add("correct-opt");
+            else if (savedAnswer === letter && letter !== q.answer) div.classList.add("wrong-opt");
+          }
+
+          div.innerHTML = `
+            <span class="opt-key">${letter}</span>
+            <div style="flex:1;">
+              <div>${opt.text || ""}</div>
+              ${opt.image ? `<img src="${opt.image}" style="max-height:140px; margin-top:6px; border-radius:6px;" />` : ""}
+            </div>
+          `;
+
+          if (!locked) {
+            div.addEventListener("click", () => {
+              mcq.querySelectorAll(".option-item").forEach(el => el.classList.remove("selected"));
+              div.classList.add("selected");
+            });
+          }
+          mcq.appendChild(div);
+        });
+      }
+    }
+
+    // --- SCENARIO (a): SKIP QUESTION ---
+    $("skipBtn").addEventListener("click", () => {
+      pauseStopwatch();
+      const mItem = session.mainExercise[session.mainIndex];
+      mItem.status = "skipped";
+      mItem.scenario = "a";
+      mItem.timeTaken = session.elapsedSec;
+      mItem.outcomeNote = "Skipped in Main Exercise";
+
+      logTrace(`Scenario (a): Skipped Main Q${session.mainIndex + 1} [${mItem.topic}] after ${session.elapsedSec}s.`);
+
+      $("submitRow").classList.add("hidden");
+      const fb = $("feedbackContainer");
+      fb.classList.remove("hidden");
+      fb.innerHTML = `
+        <div class="feedback-box scen-a">
+          <strong>Scenario (a) — Unattempted:</strong> Question skipped (${session.elapsedSec}s elapsed).
+          <div class="action-group">
+            <button id="scenASkipNextBtn" type="button">Skip Question → Next Question in Main Exercise</button>
+          </div>
+        </div>
+      `;
+      $("scenASkipNextBtn").addEventListener("click", advanceMainExercise);
+    });
+
+    // --- CHECK ANSWER (SCENARIOS b, c, d, e) ---
+    $("checkAnswerBtn").addEventListener("click", () => {
+      const q = session.currentQuestion;
+      let userAns = null;
+
+      if (q.type === "integer") {
+        const raw = $("integerInput").value.trim();
+        if (raw === "") {
+          alert("Please enter a numerical answer or click Skip Question.");
+          return;
+        }
+        userAns = raw;
+      } else {
+        const sel = $("mcqContainer").querySelector(".option-item.selected");
+        if (!sel) {
+          alert("Please select an option or click Skip Question.");
+          return;
+        }
+        userAns = sel.dataset.letter;
+      }
+
+      pauseStopwatch();
+      const timeTaken = session.elapsedSec;
+      const ideal = q.adaptive_metrics?.ideal_time_sec ?? 60;
+      const isCorrect = checkCorrectness(q, userAns);
+
+      let scenario = "";
+      if (isCorrect && timeTaken <= 1.5 * ideal) scenario = "b";
+      else if (isCorrect && timeTaken > 1.5 * ideal) scenario = "c";
+      else if (!isCorrect && timeTaken < 0.7 * ideal) scenario = "d";
+      else scenario = "e";
+
+      logTrace(`Attempted ${q.qid} (${q.taxonomy?.topic}, Diff ${q.adaptive_metrics?.difficulty_score}): ${isCorrect ? "CORRECT" : "INCORRECT"} in ${timeTaken}s (Ideal: ${ideal}s, 0.7x=${(0.7*ideal).toFixed(1)}s, 1.5x=${(1.5*ideal).toFixed(1)}s) → Scenario (${scenario})`);
+
+      // Lock inputs & highlight
+      renderInputs(q, true, userAns);
+      $("submitRow").classList.add("hidden");
+
+      // Record state
+      const mItem = session.mainExercise[session.mainIndex];
+      if (session.mode === "MAIN") {
+        mItem.status = "completed";
+        mItem.userAnswer = userAns;
+        mItem.isCorrect = isCorrect;
+        mItem.timeTaken = timeTaken;
+        mItem.scenario = scenario;
+        mItem.outcomeNote = isCorrect ? `Solved in Main (${timeTaken}s)` : `Missed in Main (${timeTaken}s)`;
+      } else {
+        mItem.adaptiveHistory.push({
+          qid: q.qid,
+          difficulty: q.adaptive_metrics?.difficulty_score,
+          isCorrect,
+          timeTaken,
+          scenario
+        });
+      }
+
+      renderFeedback(q, userAns, isCorrect, timeTaken, ideal, scenario);
+      renderMath($("feedbackContainer"));
+    });
+
+    function checkCorrectness(q, userAns) {
+      if (q.type === "integer") {
+        const uNum = parseFloat(userAns);
+        const aNum = parseFloat(String(q.answer).trim());
+        if (!isNaN(uNum) && !isNaN(aNum)) return Math.abs(uNum - aNum) < 1e-4;
+        return String(userAns).trim().toLowerCase() === String(q.answer).trim().toLowerCase();
+      }
+      return String(userAns).trim().toUpperCase() === String(q.answer).trim().toUpperCase();
+    }
+
+    function buildHelpTogglesHtml(q) {
+      const hintsHtml = (q.hints && q.hints.length)
+        ? `<ol style="margin:6px 0 0 18px; padding:0;">${q.hints.map(h => `<li>${h}</li>`).join("")}</ol>`
+        : `<div>No hints available for this question.</div>`;
+
+      const exp = q.explanation || {};
+      const expHtml = `
+        ${exp.key_formula ? `<div style="margin-bottom:8px;"><strong>Key Formula:</strong> ${exp.key_formula}</div>` : ""}
+        <div>${exp.text || "No explanation available."}</div>
+        ${exp.image ? `<img src="${exp.image}" class="q-image" />` : ""}
+      `;
+
+      return `
+        <div class="row" style="margin-top:12px;">
+          <button type="button" class="outline" id="toggleHintBtn">Show Hint</button>
+          <button type="button" class="outline" id="toggleExpBtn">Show Explanation</button>
+        </div>
+        <div id="hintPanel" class="collapsible-panel hidden">
+          <strong>Hints:</strong>
+          ${hintsHtml}
+        </div>
+        <div id="expPanel" class="collapsible-panel hidden">
+          <strong>Step-by-Step Explanation:</strong>
+          <div style="margin-top:6px;">${expHtml}</div>
+        </div>
+      `;
+    }
+
+    function bindHelpToggles() {
+      const hBtn = $("toggleHintBtn");
+      const eBtn = $("toggleExpBtn");
+      if (hBtn) {
+        hBtn.addEventListener("click", () => {
+          const p = $("hintPanel");
+          p.classList.toggle("hidden");
+          hBtn.textContent = p.classList.contains("hidden") ? "Show Hint" : "Hide Hint";
+          renderMath(p);
+        });
+      }
+      if (eBtn) {
+        eBtn.addEventListener("click", () => {
+          const p = $("expPanel");
+          p.classList.toggle("hidden");
+          eBtn.textContent = p.classList.contains("hidden") ? "Show Explanation" : "Hide Explanation";
+          renderMath(p);
+        });
+      }
+    }
+
+    function renderFeedback(q, userAns, isCorrect, timeTaken, ideal, scenario) {
+      const fb = $("feedbackContainer");
+      fb.classList.remove("hidden");
+
+      const titles = {
+        b: `Scenario (b) — Correct & Fast! (${timeTaken}s ≤ ${(1.5 * ideal).toFixed(0)}s [1.5× ideal])`,
+        c: `Scenario (c) — Correct, but Took Longer (${timeTaken}s > ${(1.5 * ideal).toFixed(0)}s [1.5× ideal])`,
+        d: `Scenario (d) — Incorrect & Too Fast (${timeTaken}s < ${(0.7 * ideal).toFixed(0)}s [0.7× ideal])`,
+        e: `Scenario (e) — Incorrect (${timeTaken}s ≥ ${(0.7 * ideal).toFixed(0)}s [0.7× ideal])`
+      };
+
+      let diagHtml = "";
+      if (!isCorrect) {
+        if (q.type === "single_choice") {
+          const letters = ["A", "B", "C", "D"];
+          const chosenObj = (q.options || [])[letters.indexOf(userAns)];
+          const note = chosenObj?.diagnostic_note || "Review the step-by-step explanation below.";
+          const errTag = chosenObj?.error_type ? ` (${chosenObj.error_type.replace(/_/g, " ")})` : "";
+          diagHtml = `<div class="diagnostic-note"><strong>Correct Answer: ${q.answer}</strong> | Your choice (${userAns})${errTag}: ${note}</div>`;
+        } else {
+          diagHtml = `<div class="diagnostic-note"><strong>Correct Answer: ${q.answer}</strong> (You entered: ${userAns})</div>`;
+        }
+      }
+
+      let buttonsHtml = "";
+      if (scenario === "b") {
+        buttonsHtml = `
+          <button type="button" id="btnUp">Increase difficulty level (+1)</button>
+          <button type="button" class="secondary" id="btnSame">Attempt more question on similar level</button>
+          <button type="button" class="success" id="btnNextConcept">I am feeling confident, give me next concept</button>
+        `;
+      } else if (scenario === "c") {
+        buttonsHtml = `
+          <button type="button" id="btnSame">Attempt more questions on similar level</button>
+          <button type="button" class="secondary" id="btnUp">I know I need more practice but I want to increase difficulty level (+1)</button>
+        `;
+      } else if (scenario === "d") {
+        buttonsHtml = `
+          <button type="button" class="warn" id="btnSame">You did not spend enough time, stop guessing, solve another question</button>
+          <button type="button" class="secondary" id="btnDown">Decrease difficulty level (-1)</button>
+        `;
+      } else if (scenario === "e") {
+        buttonsHtml = `
+          <button type="button" id="btnDown">Decrease difficulty level (-1)</button>
+          <button type="button" class="secondary" id="btnSame">I want more practice on similar level of questions</button>
+        `;
+      }
+
+      fb.innerHTML = `
+        <div class="feedback-box scen-${scenario}">
+          <div style="font-weight:700; font-size:15px;">${titles[scenario]}</div>
+          ${diagHtml}
+          ${buildHelpTogglesHtml(q)}
+          <div class="action-group">${buttonsHtml}</div>
+        </div>
+      `;
+
+      bindHelpToggles();
+
+      if ($("btnUp")) $("btnUp").addEventListener("click", () => handleAdaptiveStep(1));
+      if ($("btnDown")) $("btnDown").addEventListener("click", () => handleAdaptiveStep(-1));
+      if ($("btnSame")) $("btnSame").addEventListener("click", () => handleAdaptiveStep(0));
+      if ($("btnNextConcept")) {
+        $("btnNextConcept").addEventListener("click", () => {
+          const mItem = session.mainExercise[session.mainIndex];
+          mItem.outcomeNote = "Confident — moved to next concept";
+          logTrace(`Student clicked 'I am feeling confident, give me next concept' on [${mItem.topic}].`);
+          advanceMainExercise();
+        });
+      }
+    }
+
+    // Option A Review State when returning from Adaptive Loop to Main Exercise
+    function renderReviewState(mItem) {
+      const q = mItem.question;
+      const fb = $("feedbackContainer");
+      fb.classList.remove("hidden");
+      const statusTxt = mItem.isCorrect
+        ? `Correct (${mItem.timeTaken}s)`
+        : `Incorrect — Your answer: ${mItem.userAnswer}, Correct: ${q.answer} (${mItem.timeTaken}s)`;
+
+      const isLast = session.mainIndex >= session.mainExercise.length - 1;
+      fb.innerHTML = `
+        <div class="feedback-box ${mItem.isCorrect ? "scen-b" : "scen-e"}">
+          <div style="font-weight:700; font-size:15px;">Main Exercise Question Status: ${statusTxt}</div>
+          <div style="font-size:13px; color:var(--muted); margin-top:4px;">
+            Adaptive questions practiced on this topic: <strong>${mItem.adaptiveHistory.length}</strong>
+          </div>
+          ${buildHelpTogglesHtml(q)}
+          <div class="action-group">
+            <button type="button" class="success" id="reviewNextMainBtn">
+              ${isLast ? "Finish Main Exercise" : "Next Question in Main Exercise →"}
+            </button>
+          </div>
+        </div>
+      `;
+      bindHelpToggles();
+      $("reviewNextMainBtn").addEventListener("click", advanceMainExercise);
+    }
+
+    // --- ADAPTIVE SELECTION & EDGE CASES ---
+    function handleAdaptiveStep(delta) {
+      const currentQ = session.currentQuestion;
+      const topic = currentQ.taxonomy?.topic || "General";
+      const curDiff = currentQ.adaptive_metrics?.difficulty_score ?? 4;
+      const mItem = session.mainExercise[session.mainIndex];
+
+      const unseenInTopic = session.pool.filter(
+        q => (q.taxonomy?.topic || "General") === topic && !session.seenQids.has(q.qid)
+      );
+
+      let chosen = null;
+
+      if (delta === 1) {
+        const higher = unseenInTopic.filter(q => (q.adaptive_metrics?.difficulty_score ?? 4) > curDiff);
+        if (higher.length === 0) {
+          // Ceiling Boundary Edge Case 5(i)
+          const msg = curDiff >= 8
+            ? "You have mastered this topic. Now move on to the next concept."
+            : "Currently we don't have more question on this topic. We'll soon upload more questions.";
+          mItem.outcomeNote = curDiff >= 8 ? "Mastered topic (Diff ≥ 8)" : `Reached max available diff (${curDiff})`;
+          logTrace(`Ceiling Boundary on [${topic}] at diff ${curDiff}: "${msg}"`);
+          showBoundaryMessage(msg);
+          return;
+        }
+        higher.sort((a, b) => {
+          const da = a.adaptive_metrics?.difficulty_score ?? 4;
+          const db = b.adaptive_metrics?.difficulty_score ?? 4;
+          if (da !== db) return da - db; // lowest difficulty_score > curDiff
+          const ca = CALC_RANK[a.adaptive_metrics?.calculation_intensity || "medium"] || 2;
+          const cb = CALC_RANK[b.adaptive_metrics?.calculation_intensity || "medium"] || 2;
+          return cb - ca; // tie-break toward higher calculation intensity
+        });
+        chosen = higher[0];
+      } else if (delta === -1) {
+        const lower = unseenInTopic.filter(q => (q.adaptive_metrics?.difficulty_score ?? 4) < curDiff);
+        if (lower.length === 0) {
+          // Floor Boundary Edge Case 5(ii)
+          const msg = curDiff <= 2
+            ? "This is the minimum difficulty level you'll get in this exam. Please start learning."
+            : "Currently we don't have easier question. Soon we will upload more questions.";
+          mItem.outcomeNote = curDiff <= 2 ? "Reached exam floor (Diff ≤ 2)" : `Reached min available diff (${curDiff})`;
+          logTrace(`Floor Boundary on [${topic}] at diff ${curDiff}: "${msg}"`);
+          showBoundaryMessage(msg);
+          return;
+        }
+        lower.sort((a, b) => {
+          const da = a.adaptive_metrics?.difficulty_score ?? 4;
+          const db = b.adaptive_metrics?.difficulty_score ?? 4;
+          if (da !== db) return db - da; // highest difficulty_score < curDiff
+          const ca = CALC_RANK[a.adaptive_metrics?.calculation_intensity || "medium"] || 2;
+          const cb = CALC_RANK[b.adaptive_metrics?.calculation_intensity || "medium"] || 2;
+          return ca - cb; // tie-break toward lower calculation intensity
+        });
+        chosen = lower[0];
+      } else {
+        // delta === 0 (Same difficulty level)
+        if (unseenInTopic.length === 0) {
+          const msg = "Currently we don't have more question on this topic. We'll soon upload more questions.";
+          mItem.outcomeNote = "All topic questions practiced";
+          logTrace(`Topic pool exhausted for [${topic}].`);
+          showBoundaryMessage(msg);
+          return;
+        }
+        const exact = unseenInTopic.filter(q => (q.adaptive_metrics?.difficulty_score ?? 4) === curDiff);
+        if (exact.length > 0) {
+          chosen = exact[0];
+        } else {
+          // Nearest available difficulty in topic
+          unseenInTopic.sort((a, b) => {
+            const da = Math.abs((a.adaptive_metrics?.difficulty_score ?? 4) - curDiff);
+            const db = Math.abs((b.adaptive_metrics?.difficulty_score ?? 4) - curDiff);
+            return da - db;
+          });
+          chosen = unseenInTopic[0];
+          logTrace(`No unseen Q at exact diff ${curDiff} in [${topic}]; picked nearest diff ${chosen.adaptive_metrics?.difficulty_score}.`);
+        }
+      }
+
+      session.mode = "ADAPTIVE_LOOP";
+      session.isReviewingMain = false;
+      session.currentQuestion = chosen;
+      session.seenQids.add(chosen.qid);
+      logTrace(`Serving Adaptive Q ${chosen.qid} [${topic}] at Diff ${chosen.adaptive_metrics?.difficulty_score} (step ${delta >= 0 ? "+" + delta : delta}).`);
+      renderCurrentQuestion();
+    }
+
+    function showBoundaryMessage(msg) {
+      $("feedbackContainer").classList.add("hidden");
+      const box = $("boundaryContainer");
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <div style="font-size:15px; font-weight:700; margin-bottom:12px;">${msg}</div>
+        <button type="button" class="success" id="boundaryReturnBtn">Return to the main exercise</button>
+      `;
+      // Per Rule 5(i) & 5(ii): boundary button takes student to the NEXT question of the original question in the main exercise
+      $("boundaryReturnBtn").addEventListener("click", advanceMainExercise);
+    }
+
+    function advanceMainExercise() {
+      session.mode = "MAIN";
+      session.isReviewingMain = false;
+
+      if (session.mainIndex + 1 < session.mainExercise.length) {
+        session.mainIndex++;
+        session.currentQuestion = session.mainExercise[session.mainIndex].question;
+        logTrace(`Advancing to Main Exercise Q${session.mainIndex + 1}: [${session.mainExercise[session.mainIndex].topic}].`);
+        renderCurrentQuestion();
+      } else {
+        finishExercise(true);
+      }
+    }
+
+    // --- PERSISTENT BUTTON HANDLERS ---
+    $("persistentBtn").addEventListener("click", () => {
+      if (session.mode === "ADAPTIVE_LOOP") {
+        // Rule 4(i) + Option A: Return to main exercise sheet in completed/review state
+        pauseStopwatch();
+        session.mode = "MAIN";
+        session.isReviewingMain = true;
+        session.currentQuestion = session.mainExercise[session.mainIndex].question;
+        logTrace(`Returned to Main Exercise Q${session.mainIndex + 1} [${session.mainExercise[session.mainIndex].topic}] in completed/review state.`);
+        renderCurrentQuestion();
+      } else {
+        // Rule 4(ii) & Rule 7: End this exercise now
+        const allAttempted = session.mainExercise.every(item => item.status !== "unattempted");
+        if (allAttempted) {
+          finishExercise(true);
+        } else {
+          $("exitModal").classList.remove("hidden");
+        }
+      }
+    });
+
+    $("confirmExitNo").addEventListener("click", () => {
+      $("exitModal").classList.add("hidden");
+    });
+
+    $("confirmExitYes").addEventListener("click", () => {
+      $("exitModal").classList.add("hidden");
+      finishExercise(false);
+    });
+
+    function finishExercise(completedAll) {
+      clearInterval(timerInterval);
+      $("exerciseView").classList.add("hidden");
+      $("summaryView").classList.remove("hidden");
+
+      if (completedAll) {
+        $("summaryHeading").textContent = "Main Exercise Completed!";
+        $("summaryMessage").textContent = "Congratulations, you have completed the main exercise. Hope you have learned something today.";
+      } else {
+        $("summaryHeading").textContent = "Exercise Ended Early";
+        $("summaryMessage").textContent = "You exited the exercise before attempting all questions in the main exercise. Here is your progress so far:";
+      }
+
+      const mainCompleted = session.mainExercise.filter(i => i.status === "completed").length;
+      const mainCorrect = session.mainExercise.filter(i => i.isCorrect === true).length;
+      const adaptiveTotal = session.mainExercise.reduce((acc, i) => acc + i.adaptiveHistory.length, 0);
+
+      $("summaryStats").innerHTML = `
+        <div class="stat-tile"><div class="stat-val">${mainCompleted} / ${session.mainExercise.length}</div><div class="stat-lbl">Main Topics Attempted</div></div>
+        <div class="stat-tile"><div class="stat-val">${mainCorrect} / ${mainCompleted || 0}</div><div class="stat-lbl">Main Baseline Accuracy</div></div>
+        <div class="stat-tile"><div class="stat-val">${adaptiveTotal}</div><div class="stat-lbl">Adaptive Follow-Up Qs</div></div>
+        <div class="stat-tile"><div class="stat-val">${session.seenQids.size}</div><div class="stat-lbl">Total Unique Qs Seen</div></div>
+      `;
+
+      $("summaryTableBody").innerHTML = session.mainExercise.map((item, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${item.topic}</strong></td>
+          <td>${item.status.toUpperCase()}${item.isCorrect === true ? " (Correct)" : item.isCorrect === false ? " (Incorrect)" : ""}</td>
+          <td>${item.question.adaptive_metrics?.difficulty_score ?? "-"}/10</td>
+          <td>${item.adaptiveHistory.length}</td>
+          <td>${item.outcomeNote}</td>
+        </tr>
+      `).join("");
+    }
+
+    $("restartBtn").addEventListener("click", () => {
+      $("summaryView").classList.add("hidden");
+      $("setupView").classList.remove("hidden");
+    });
+
+    // --- AUTO-LOAD QUESTION BANK FROM REPO ON GITHUB PAGES ---
+    const BANK_FILES = ["./normalized_question_bank_v2.json"];
+
+    async function autoLoadQuestionBank() {
+      const statusEl = $("bankStatus");
+      try {
+        let merged = [];
+        const seen = new Set();
+        let dupes = 0;
+
+        for (const path of BANK_FILES) {
+          const res = await fetch(path);
+          if (!res.ok) throw new Error(`HTTP ${res.status} loading ${path}`);
+          const parsed = await res.json();
+          const arr = Array.isArray(parsed) ? parsed : (parsed.questions || []);
+          arr.forEach(q => {
+            const copy = JSON.parse(JSON.stringify(q));
+            if (seen.has(copy.qid)) {
+              dupes++;
+              copy.qid = `${copy.test_info || "file"}_${copy.qid}_${dupes}`;
+            }
+            seen.add(copy.qid);
+            merged.push(copy);
+          });
+        }
+
+        if (merged.length === 0) throw new Error("Question bank file is empty.");
+        loadQuestions(merged, `${merged.length} questions ready for practice.`);
+        statusEl.style.background = "#ecfdf5";
+        statusEl.style.borderColor = "#6ee7b7";
+        statusEl.style.color = "#065f46";
+      } catch (err) {
+        statusEl.innerHTML = `Could not auto-load question bank (<code>${err.message}</code>). Open <strong>Teacher / Custom JSON Upload</strong> below to load a file manually.`;
+        statusEl.style.background = "#fffbeb";
+        statusEl.style.borderColor = "#fcd34d";
+        statusEl.style.color = "#92400e";
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", autoLoadQuestionBank);
+  </script>
+</body>
+</html>

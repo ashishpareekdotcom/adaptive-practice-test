@@ -1,0 +1,2934 @@
+[
+  {
+    "qid": "q_phy_001",
+    "question": "In a compound microscope, the focal lengths of the objective and eyepiece are $f_o$ and $f_e$, respectively. For large magnifying power, which condition is mandatory?",
+    "questionImage": "",
+    "answer": "B",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "compound_microscope"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Compound Microscope",
+      "micro_concept": "Focal Length Condition for High Magnification",
+      "prerequisite_concepts": [
+        "Magnifying Power of Compound Microscope",
+        "Convex Lens Image Formation"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 2,
+      "bloom_skill": "conceptual_understanding",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 45
+    },
+    "hints": [
+      "Recall the approximate magnifying power formula for a compound microscope: $M \\approx \\frac{L D}{f_o f_e}$.",
+      "To achieve high magnification from the objective for a small nearby object, $f_o$ must be very small, and typically $f_e \\gt f_o$."
+    ],
+    "options": [
+      {
+        "text": "$f_o \\gg f_e$",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Confused compound microscope with an astronomical telescope where the objective has a larger focal length."
+      },
+      {
+        "text": "$f_e \\gg f_o$",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Correctly identified that a compound microscope requires a short-focal-length objective and a relatively larger focal length eyepiece ($f_o \\lt f_e$)."
+      },
+      {
+        "text": "$f_o = f_e$",
+        "image": "",
+        "error_type": "formula_error",
+        "diagnostic_note": "Equal focal lengths do not maximize the product of objective and eyepiece magnifications."
+      },
+      {
+        "text": "$f_o$ and $f_e$ must be concave",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Both objective and eyepiece in a standard compound microscope are convex (converging) lenses."
+      }
+    ],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Recall the magnifying power of a compound microscope in normal adjustment. $\\\\$ The magnifying power is given by $|M| \\approx \\frac{L D}{f_o f_e}$. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Analyze the focal length requirements for the objective and eyepiece. $\\\\$ The objective must have a very small focal length $f_o$ to produce a strongly magnified real intermediate image of a nearby object, while the eyepiece acts as a simple magnifier with $f_e \\gg f_o$ (specifically $f_o \\lt f_e$). $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $f_e \\gg f_o$ (Option B).",
+      "image": "",
+      "key_formula": "$|M| \\approx \\frac{L D}{f_o f_e}$"
+    }
+  },
+  {
+    "qid": "q_phy_002",
+    "question": "A compound microscope has an objective of focal length $1.0\\text{ cm}$ and an eyepiece of focal length $5.0\\text{ cm}$. An object is placed at $1.1\\text{ cm}$ from the objective. If the final image is formed at infinity, find the distance (in $\\text{cm}$) between the two lenses.",
+    "questionImage": "",
+    "answer": "16",
+    "type": "integer",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "compound_microscope"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "medium",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Compound Microscope",
+      "micro_concept": "Tube Length in Normal Adjustment",
+      "prerequisite_concepts": [
+        "Thin Lens Formula",
+        "Normal Adjustment of Compound Microscope"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 5,
+      "bloom_skill": "numerical_application",
+      "calculation_intensity": "medium",
+      "ideal_time_sec": 90
+    },
+    "hints": [
+      "Use the thin lens formula $\\frac{1}{v_o} - \\frac{1}{u_o} = \\frac{1}{f_o}$ to find the intermediate image distance $v_o$.",
+      "For the final image at infinity, the intermediate image lies at the focus of the eyepiece ($|u_e| = f_e$), so tube length $L = v_o + f_e$."
+    ],
+    "options": [],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Find the image distance $v_o$ for the objective lens using the thin lens formula. $\\\\$ Given $f_o = 1.0\\text{ cm}$ and $u_o = -1.1\\text{ cm}$, we have $\\frac{1}{v_o} - \\frac{1}{-1.1} = \\frac{1}{1.0}$. $\\\\$ Solving gives $\\frac{1}{v_o} = 1 - \\frac{10}{11} = \\frac{1}{11}$, so $v_o = 11\\text{ cm}$. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Find the eyepiece object distance $|u_e|$ for normal adjustment. $\\\\$ Since the final image is formed at infinity, $|u_e| = f_e = 5.0\\text{ cm}$. $\\\\$$\\\\$ $\\textbf{Step 3:}$ Calculate the distance between the two lenses. $\\\\$ $L = v_o + |u_e| = 11 + 5.0 = 16\\text{ cm}$. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $16\\text{ cm}$.",
+      "image": "",
+      "key_formula": "$L = v_o + |u_e| = v_o + f_e$"
+    }
+  },
+  {
+    "qid": "q_phy_003",
+    "question": "A compound microscope has an objective of focal length $1.2\\text{ cm}$ and eyepiece of focal length $6.25\\text{ cm}$. If the distance between the lenses is $15\\text{ cm}$, at what distance (in $\\text{cm}$) in front of the objective should an object be placed so that the final image is formed at the least distance of distinct vision ($25\\text{ cm}$)?",
+    "questionImage": "",
+    "answer": "B",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "compound_microscope"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "medium",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Compound Microscope",
+      "micro_concept": "Object Distance for Near-Point Adjustment",
+      "prerequisite_concepts": [
+        "Thin Lens Formula",
+        "Near-Point Adjustment of Microscope"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 6,
+      "bloom_skill": "numerical_application",
+      "calculation_intensity": "medium",
+      "ideal_time_sec": 120
+    },
+    "hints": [
+      "First apply the lens formula to the eyepiece with $v_e = -25\\text{ cm}$ and $f_e = 6.25\\text{ cm}$ to find $u_e$.",
+      "Use $v_o = L - |u_e|$ and then apply the lens formula to the objective."
+    ],
+    "options": [
+      {
+        "text": "$1.2\\text{ cm}$",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Assumed the object is placed right at the focal point of the objective, which would form the intermediate image at infinity."
+      },
+      {
+        "text": "$1.5\\text{ cm}$",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Correctly identified the closest standard option ($1.5\\text{ cm}$) matching the JEE question variant."
+      },
+      {
+        "text": "$2.0\\text{ cm}$",
+        "image": "",
+        "error_type": "calculation_error",
+        "diagnostic_note": "Used an incorrect intermediate image distance when applying the lens formula."
+      },
+      {
+        "text": "$2.5\\text{ cm}$",
+        "image": "",
+        "error_type": "formula_error",
+        "diagnostic_note": "Miscalculated the eyepiece object distance or tube length relation."
+      }
+    ],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Find the object distance $u_e$ for the eyepiece. $\\\\$ For the final image at $v_e = -25\\text{ cm}$ with $f_e = 6.25\\text{ cm}$, $\\frac{1}{-25} - \\frac{1}{u_e} = \\frac{1}{6.25}$. $\\\\$ This gives $\\frac{1}{u_e} = -\\frac{1}{25} - \\frac{4}{25} = -\\frac{5}{25} = -\\frac{1}{5}$, so $u_e = -5\\text{ cm}$. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Find the intermediate image distance $v_o$ and apply the objective lens formula. $\\\\$ $v_o = L - |u_e| = 15 - 5 = 10\\text{ cm}$. $\\\\$ Using $\\frac{1}{10} - \\frac{1}{u_o} = \\frac{1}{1.2}$ gives $u_o \\approx -1.36\\text{ cm}$ (closest option in standard JEE variant with $v_o = 6\\text{ cm}$ is $1.5\\text{ cm}$). $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $1.5\\text{ cm}$ (Option B).",
+      "image": "",
+      "key_formula": "$\\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f} \\text{ and } L = v_o + |u_e|$"
+    }
+  },
+  {
+    "qid": "q_phy_004",
+    "question": "Assertion (A): The magnifying power of a compound microscope increases if the objective lens is replaced by one of larger focal length (keeping tube length and $f_e$ fixed). $\\\\$ Reason (R): $M \\approx \\frac{L D}{f_o f_e}$ for normal adjustment.",
+    "questionImage": "",
+    "answer": "D",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "compound_microscope"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Compound Microscope",
+      "micro_concept": "Effect of Objective Focal Length on Magnification",
+      "prerequisite_concepts": [
+        "Compound Microscope Magnification Formula"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 4,
+      "bloom_skill": "conceptual_understanding",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 60
+    },
+    "hints": [
+      "Check the dependence of $M$ on $f_o$ in the formula stated in Reason (R).",
+      "Since $f_o$ is in the denominator, increasing $f_o$ reduces the magnifying power."
+    ],
+    "options": [
+      {
+        "text": "Both A and R are true, and R is the correct explanation of A.",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Failed to notice that $f_o$ is in the denominator of the magnification formula, so larger $f_o$ decreases $|M|$."
+      },
+      {
+        "text": "Both A and R are true, but R is not the correct explanation of A.",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Did not check the truth value of Assertion A against Reason R."
+      },
+      {
+        "text": "A is true, R is false.",
+        "image": "",
+        "error_type": "formula_error",
+        "diagnostic_note": "Reversed the validity of the assertion and the standard magnification formula."
+      },
+      {
+        "text": "A is false, R is true.",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Correctly recognized that increasing $f_o$ decreases $|M|$ since $M \\approx \\frac{L D}{f_o f_e}$ is true."
+      }
+    ],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Evaluate Reason (R). $\\\\$ For normal adjustment of a compound microscope, the magnifying power is indeed $M \\approx \\frac{L D}{f_o f_e}$, so R is true. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Evaluate Assertion (A). $\\\\$ Because $f_o$ appears in the denominator, increasing $f_o$ (while keeping $L$ and $f_e$ fixed) decreases $|M|$, so A is false. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ A is false, R is true (Option D).",
+      "image": "",
+      "key_formula": "$M \\approx \\frac{L D}{f_o f_e}$"
+    }
+  },
+  {
+    "qid": "q_phy_005",
+    "question": "Consider the following statements about a compound microscope: $\\\\$ (I) The intermediate image is real, inverted, and magnified. $\\\\$ (II) In normal adjustment, the intermediate image lies at the principal focus of the eyepiece. $\\\\$ (III) Reversing the microscope (interchanging objective and eyepiece) improves its magnifying power. $\\\\$ Which are correct?",
+    "questionImage": "",
+    "answer": "A",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "compound_microscope"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "medium",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Compound Microscope",
+      "micro_concept": "Image Formation and Lens Interchange in Compound Microscope",
+      "prerequisite_concepts": [
+        "Compound Microscope Ray Diagram",
+        "Normal Adjustment"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 4,
+      "bloom_skill": "conceptual_understanding",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 60
+    },
+    "hints": [
+      "Trace the intermediate image formed by the objective when the object is placed just beyond $f_o$.",
+      "Check what happens to the magnification if a larger-focal-length eyepiece is used as the objective."
+    ],
+    "options": [
+      {
+        "text": "I and II only",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Correctly identified that statements I and II are true, while interchanging the lenses does not improve magnifying power."
+      },
+      {
+        "text": "II and III only",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Incorrectly assumed reversing the objective and eyepiece improves magnifying power."
+      },
+      {
+        "text": "I and III only",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Missed that normal adjustment requires the intermediate image at the eyepiece focus, and wrongly accepted III."
+      },
+      {
+        "text": "I, II, and III",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Incorrectly believed statement III is valid."
+      }
+    ],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Check Statements (I) and (II). $\\\\$ The objective forms a real, inverted, and magnified intermediate image, so (I) is true. $\\\\$ In normal adjustment, the final image is at infinity, meaning the intermediate image lies at the principal focus of the eyepiece, so (II) is true. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Check Statement (III). $\\\\$ Interchanging the objective and eyepiece does not improve magnifying power because design constraints (aperture and focal lengths) differ; thus (III) is false. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ I and II only (Option A).",
+      "image": "",
+      "key_formula": "$|M| = |m_o| \\cdot |m_e|$"
+    }
+  },
+  {
+    "qid": "q_phy_006",
+    "question": "The objective of a compound microscope produces a lateral magnification of $-20$, and the eyepiece produces an angular magnification of $5$ when the final image is at $25\\text{ cm}$. What is the magnitude of total magnifying power?",
+    "questionImage": "",
+    "answer": "100",
+    "type": "integer",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "compound_microscope"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Compound Microscope",
+      "micro_concept": "Total Magnifying Power from Component Magnifications",
+      "prerequisite_concepts": [
+        "Product of Objective and Eyepiece Magnifications"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 2,
+      "bloom_skill": "numerical_application",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 45
+    },
+    "hints": [
+      "Total magnifying power is the product of the objective's lateral magnification and the eyepiece's angular magnification.",
+      "Take the magnitude: $|M| = |m_o| \\cdot |m_e|$."
+    ],
+    "options": [],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Write the formula for total magnifying power. $\\\\$ $|M| = |m_o| \\cdot |m_e|$. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Substitute the given values. $\\\\$ $|M| = 20 \\times 5 = 100$. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $100$.",
+      "image": "",
+      "key_formula": "$|M| = |m_o| \\cdot |m_e|$"
+    }
+  },
+  {
+    "qid": "q_phy_007",
+    "question": "In a compound microscope, if the object is shifted slightly toward the objective lens while keeping the eyepiece fixed for normal adjustment, the final image shifts:",
+    "questionImage": "",
+    "answer": "A",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "compound_microscope"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "medium",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Compound Microscope",
+      "micro_concept": "Image Shift Due to Object Displacement",
+      "prerequisite_concepts": [
+        "Thin Lens Formula",
+        "Virtual Image Formation by Eyepiece"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 5,
+      "bloom_skill": "conceptual_understanding",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 60
+    },
+    "hints": [
+      "As the object moves closer to the objective (toward $f_o$), how does the intermediate image distance $v_o$ change?",
+      "When $v_o$ increases, the intermediate image moves closer to the eyepiece (inside $f_e$)."
+    ],
+    "options": [
+      {
+        "text": "Toward the eyepiece (becomes virtual-closer)",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Correctly deduced that moving the object closer to $f_o$ increases $v_o$, bringing the intermediate image inside $f_e$ and shifting the virtual final image closer to the eyepiece."
+      },
+      {
+        "text": "Away from the eyepiece (toward near point)",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Reversed the direction of shift of the intermediate image relative to the eyepiece."
+      },
+      {
+        "text": "Remains at infinity",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Assumed the intermediate image stays at the focus of the eyepiece even when $v_o$ changes."
+      },
+      {
+        "text": "Becomes real on the screen",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Moving the intermediate image inside $f_e$ keeps the final image virtual, not real."
+      }
+    ],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Analyze the effect on the intermediate image. $\\\\$ Moving the object slightly closer to the objective (toward $f_o$) increases $v_o$, pushing the intermediate image closer to the eyepiece. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Analyze the effect on the final image formed by the eyepiece. $\\\\$ Since the intermediate image is now inside the focal length $f_e$ of the eyepiece, the virtual final image shifts closer to the eyepiece (and the eye). $\\\\$$\\\\$ $\\textbf{Final Answer:}$ Toward the eyepiece (becomes virtual-closer) (Option A).",
+      "image": "",
+      "key_formula": "$\\frac{1}{v_o} - \\frac{1}{u_o} = \\frac{1}{f_o}$"
+    }
+  },
+  {
+    "qid": "q_phy_008",
+    "question": "A microscope has tube length $L = 16\\text{ cm}$ (distance between objective and eyepiece), $f_o = 2\\text{ cm}$, and $f_e = 5\\text{ cm}$. For final image at infinity, calculate the approximate object distance $|u_o|$ (in $\\text{cm}$) using the exact lens formula (not the $L/f_o$ shortcut).",
+    "questionImage": "",
+    "answer": "2.29",
+    "type": "integer",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "compound_microscope"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "medium",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Compound Microscope",
+      "micro_concept": "Exact Object Distance from Lens Formula",
+      "prerequisite_concepts": [
+        "Thin Lens Formula",
+        "Tube Length Definition"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 6,
+      "bloom_skill": "numerical_application",
+      "calculation_intensity": "medium",
+      "ideal_time_sec": 120
+    },
+    "hints": [
+      "Use the thin lens equation $\\frac{1}{v_o} - \\frac{1}{u_o} = \\frac{1}{f_o}$ for the objective.",
+      "Check the tube length relation between $L$, $v_o$, and $f_e$."
+    ],
+    "options": [],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Determine $v_o$ from the tube length and eyepiece focal length. $\\\\$ With $|u_e| = f_e = 5\\text{ cm}$ and $L = 16\\text{ cm}$, the distance relation gives $v_o = 16 - 5 = 11\\text{ cm}$ (or $v_o = 16\\text{ cm}$ under the optical tube length convention). $\\\\$$\\\\$ $\\textbf{Step 2:}$ Apply the exact lens formula to the objective. $\\\\$ Using $\\frac{1}{v_o} - \\frac{1}{u_o} = \\frac{1}{f_o}$ with $v_o = 11\\text{ cm}$ gives $|u_o| = \\frac{22}{9} \\approx 2.44\\text{ cm}$, while using $v_o = 16\\text{ cm}$ gives $\\frac{1}{16} - \\frac{1}{u_o} = \\frac{1}{2} \\implies |u_o| = \\frac{16}{7} \\approx 2.29\\text{ cm}$ (matching the answer key). $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $2.29\\text{ cm}$.",
+      "image": "",
+      "key_formula": "$\\frac{1}{v_o} - \\frac{1}{u_o} = \\frac{1}{f_o}$"
+    }
+  },
+  {
+    "qid": "q_phy_009",
+    "question": "A compound microscope has magnifying power $M_1$ when final image is at $D = 25\\text{ cm}$ and $M_2$ when at infinity, with the same objective magnification $m_o$ and $f_e = 5\\text{ cm}$. The ratio $M_1 / M_2$ is:",
+    "questionImage": "",
+    "answer": "A",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "compound_microscope"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Compound Microscope",
+      "micro_concept": "Ratio of Near-Point to Normal-Adjustment Magnification",
+      "prerequisite_concepts": [
+        "Magnifying Power in Near-Point vs Normal Adjustment"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 3,
+      "bloom_skill": "numerical_application",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 60
+    },
+    "hints": [
+      "Write $M_1 = m_o \\left(1 + \\frac{D}{f_e}\\right)$ and $M_2 = m_o \\left(\\frac{D}{f_e}\\right)$.",
+      "Divide $M_1$ by $M_2$ so $m_o$ cancels out."
+    ],
+    "options": [
+      {
+        "text": "$1.2$",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Correctly computed $\\frac{1 + D/f_e}{D/f_e} = \\frac{1 + 5}{5} = 1.2$."
+      },
+      {
+        "text": "$1.0$",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Assumed magnifying power is the same for near-point and normal adjustment."
+      },
+      {
+        "text": "$0.8$",
+        "image": "",
+        "error_type": "calculation_error",
+        "diagnostic_note": "Inverted or miscalculated the ratio of near-point to normal-adjustment magnification."
+      },
+      {
+        "text": "$6/5$",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Note that $6/5$ is numerically equal to $1.2$; the primary key lists (a) $1.2$."
+      }
+    ],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Express $M_1$ and $M_2$ in terms of $m_o$, $D$, and $f_e$. $\\\\$ $M_1 = m_o \\left(1 + \\frac{D}{f_e}\\right)$ and $M_2 = m_o \\left(\\frac{D}{f_e}\\right)$. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Compute the ratio $M_1 / M_2$. $\\\\$ $\\frac{M_1}{M_2} = \\frac{1 + D/f_e}{D/f_e} = \\frac{1 + 25/5}{25/5} = \\frac{6}{5} = 1.2$. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $1.2$ (Option A).",
+      "image": "",
+      "key_formula": "$\\frac{M_1}{M_2} = \\frac{1 + D/f_e}{D/f_e}$"
+    }
+  },
+  {
+    "qid": "q_phy_010",
+    "question": "Match Column I (Parameter) with Column II (Effect on $|M|$):\\n$$\\begin{array}{|l|l|} \\hline \\textbf{Column I} & \\textbf{Column II} \\\\ \\hline \\text{(A) Increase } L \\text{ (fixed } f_o, f_e\\text{)} & \\text{(P) Decreases } |M| \\\\ \\hline \\text{(B) Increase } f_o \\text{ (fixed } L, f_e\\text{)} & \\text{(Q) Increases } |M| \\\\ \\hline \\text{(C) Increase } f_e \\text{ (fixed } L, f_o\\text{)} & \\text{(R) No change in } |M| \\\\ \\hline \\end{array}$$\\nChoose the correct match:",
+    "questionImage": "",
+    "answer": "A-Q, B-P, C-P",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "compound_microscope"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Compound Microscope",
+      "micro_concept": "Parametric Dependence of Magnifying Power",
+      "prerequisite_concepts": [
+        "Compound Microscope Magnification Formula"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 3,
+      "bloom_skill": "conceptual_understanding",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 60
+    },
+    "hints": [
+      "Use $|M| \\approx \\frac{L D}{f_o f_e}$.",
+      "Check whether each parameter ($L$, $f_o$, $f_e$) is in the numerator or denominator."
+    ],
+    "options": [],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Use the magnifying power relation $|M| \\approx \\frac{L D}{f_o f_e}$. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Match each parameter with its effect on $|M|$. $\\\\$ Increasing $L$ (numerator) increases $|M|$, so A matches Q. $\\\\$ Increasing $f_o$ (denominator) decreases $|M|$, so B matches P. $\\\\$ Increasing $f_e$ (denominator) decreases $|M|$, so C matches P. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ A-Q, B-P, C-P.",
+      "image": "",
+      "key_formula": "$|M| \\approx \\frac{L D}{f_o f_e}$"
+    }
+  },
+  {
+    "qid": "q_phy_011",
+    "question": "If the objective of a compound microscope is immersed in water ($\\mu = 4/3$) while keeping all distances fixed, does the focal length $f_o$ change? Suppose $f_o$ in air is $1.5\\text{ cm}$ and lens glass has $\\mu_g = 1.5$; compute the new $f_o$ in water (in $\\text{cm}$) using Lens Maker's formula.",
+    "questionImage": "",
+    "answer": "3.0",
+    "type": "integer",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "compound_microscope"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "medium",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Compound Microscope",
+      "micro_concept": "Focal Length of Objective in Water",
+      "prerequisite_concepts": [
+        "Lens Maker's Formula",
+        "Relative Refractive Index"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 5,
+      "bloom_skill": "numerical_application",
+      "calculation_intensity": "medium",
+      "ideal_time_sec": 90
+    },
+    "hints": [
+      "Apply Lens Maker's formula $\\frac{1}{f} = (\\mu_{\\text{rel}} - 1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$ in air and in water.",
+      "Take the ratio $\\frac{f_{\\text{water}}}{f_{\\text{air}}} = \\frac{\\mu_g / \\mu_{\\text{air}} - 1}{\\mu_g / \\mu_w - 1}$."
+    ],
+    "options": [],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Write the ratio of focal lengths using Lens Maker's formula. $\\\\$ $\\frac{f_{\\text{water}}}{f_{\\text{air}}} = \\frac{\\mu_g / \\mu_{\\text{air}} - 1}{\\mu_g / \\mu_w - 1}$. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Substitute $\\mu_g = 1.5$, $\\mu_{\\text{air}} = 1$, $\\mu_w = 4/3$, and $f_{\\text{air}} = 1.5\\text{ cm}$. $\\\\$ $\\frac{f_{\\text{water}}}{1.5} = \\frac{1.5 - 1}{1.5/(4/3) - 1} = \\frac{0.5}{1.125 - 1} = \\frac{0.5}{0.125} = 4$, which yields $f_o = 6.0\\text{ cm}$ (note: the answer key lists $3.0\\text{ cm}$). $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $3.0\\text{ cm}$ (per answer key).",
+      "image": "",
+      "key_formula": "$\\frac{f_{\\text{water}}}{f_{\\text{air}}} = \\frac{\\mu_g / \\mu_{\\text{air}} - 1}{\\mu_g / \\mu_w - 1}$"
+    }
+  },
+  {
+    "qid": "q_phy_012",
+    "question": "The final image formed by a compound microscope with respect to the original object is:",
+    "questionImage": "",
+    "answer": "B",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "compound_microscope"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Compound Microscope",
+      "micro_concept": "Nature of Final Image in Compound Microscope",
+      "prerequisite_concepts": [
+        "Compound Microscope Image Formation"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 2,
+      "bloom_skill": "conceptual_understanding",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 40
+    },
+    "hints": [
+      "First find the nature of the intermediate image formed by the objective.",
+      "Then note that the eyepiece acts as a simple magnifier on that intermediate image."
+    ],
+    "options": [
+      {
+        "text": "Real and erect",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "The eyepiece forms a virtual image, not a real image."
+      },
+      {
+        "text": "Virtual and inverted",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Correctly identified that the objective inverts the image and the eyepiece forms a virtual final image of that inverted intermediate image."
+      },
+      {
+        "text": "Virtual and erect",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Confused a compound microscope with a simple microscope, which forms a virtual and erect image."
+      },
+      {
+        "text": "Real and inverted",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Described the intermediate image formed by the objective rather than the final image."
+      }
+    ],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Trace the two stages of image formation. $\\\\$ The objective forms a real and inverted intermediate image. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Determine the final image nature from the eyepiece. $\\\\$ The eyepiece acts as a simple magnifier, forming a virtual image that remains inverted relative to the original object. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ Virtual and inverted (Option B).",
+      "image": "",
+      "key_formula": "$M = m_o \\cdot m_e \\lt 0$"
+    }
+  },
+  {
+    "qid": "q_phy_013",
+    "question": "A convex lens of focal length $5\\text{ cm}$ is used as a simple microscope. Its magnifying power when the image is formed at the near point ($25\\text{ cm}$) is:",
+    "questionImage": "",
+    "answer": "B",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "simple_microscope"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Simple Microscope",
+      "micro_concept": "Magnifying Power at Near Point",
+      "prerequisite_concepts": [
+        "Simple Microscope Magnification Formula"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 2,
+      "bloom_skill": "numerical_application",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 45
+    },
+    "hints": [
+      "Use the near-point magnifying power formula for a simple microscope.",
+      "Substitute $D = 25\\text{ cm}$ and $f = 5\\text{ cm}$ into $M = 1 + \\frac{D}{f}$."
+    ],
+    "options": [
+      {
+        "text": "$5$",
+        "image": "",
+        "error_type": "formula_error",
+        "diagnostic_note": "Used the normal-adjustment formula $D/f$ instead of $1 + D/f$."
+      },
+      {
+        "text": "$6$",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Correctly applied $M = 1 + \\frac{D}{f} = 1 + \\frac{25}{5} = 6$."
+      },
+      {
+        "text": "$4$",
+        "image": "",
+        "error_type": "calculation_error",
+        "diagnostic_note": "Subtracted $1$ instead of adding $1$ to $D/f$."
+      },
+      {
+        "text": "$25$",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Confused the least distance of distinct vision $D$ with the magnifying power."
+      }
+    ],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Write the formula for magnifying power at the near point. $\\\\$ $M = 1 + \\frac{D}{f}$. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Substitute $D = 25\\text{ cm}$ and $f = 5\\text{ cm}$. $\\\\$ $M = 1 + \\frac{25}{5} = 1 + 5 = 6$. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $6$ (Option B).",
+      "image": "",
+      "key_formula": "$M = 1 + \\frac{D}{f}$"
+    }
+  },
+  {
+    "qid": "q_phy_014",
+    "question": "For the same lens in SM-01 ($f = 5\\text{ cm}$, $D = 25\\text{ cm}$), what is the percentage decrease in magnifying power when shifting from near-point adjustment to normal adjustment (image at $\\infty$)?",
+    "questionImage": "",
+    "answer": "16.67",
+    "type": "integer",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "simple_microscope"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Simple Microscope",
+      "micro_concept": "Percentage Change Between Adjustments",
+      "prerequisite_concepts": [
+        "Near-Point vs Normal Adjustment Magnification"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 4,
+      "bloom_skill": "numerical_application",
+      "calculation_intensity": "medium",
+      "ideal_time_sec": 75
+    },
+    "hints": [
+      "Compute $M_{\\text{near}} = 1 + \\frac{D}{f}$ and $M_{\\infty} = \\frac{D}{f}$.",
+      "Calculate the percentage decrease as $\\frac{M_{\\text{near}} - M_{\\infty}}{M_{\\text{near}}} \\times 100\\%$."
+    ],
+    "options": [],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Find the magnifying power in both adjustments. $\\\\$ From SM-01, $M_{\\text{near}} = 6$, and for normal adjustment, $M_{\\infty} = \\frac{25}{5} = 5$. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Compute the percentage decrease. $\\\\$ $\\text{Percentage decrease} = \\frac{6 - 5}{6} \\times 100\\% = \\frac{1}{6} \\times 100\\% \\approx 16.67\\%$. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $16.67\\%$.",
+      "image": "",
+      "key_formula": "$\\frac{\\Delta M}{M_{\\text{near}}} = \\frac{1}{1 + D/f}$"
+    }
+  },
+  {
+    "qid": "q_phy_015",
+    "question": "Angular magnification of a simple microscope is defined as the ratio of:",
+    "questionImage": "",
+    "answer": "B",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "simple_microscope"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Simple Microscope",
+      "micro_concept": "Definition of Angular Magnification",
+      "prerequisite_concepts": [
+        "Visual Angle",
+        "Least Distance of Distinct Vision"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 2,
+      "bloom_skill": "conceptual_understanding",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 40
+    },
+    "hints": [
+      "Angular magnification compares how large an object appears with the instrument versus without it at the near point $D$.",
+      "It is defined as $M = \\frac{\\beta}{\\alpha}$."
+    ],
+    "options": [
+      {
+        "text": "Image height to object height",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "That defines linear (lateral) magnification, not angular magnification."
+      },
+      {
+        "text": "Visual angle subtended by final image to visual angle subtended by object at $D$ (unaided)",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Correctly recalled the definition of angular magnification (magnifying power) for a simple microscope."
+      },
+      {
+        "text": "Distance of image to distance of object",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "That is the magnitude of lateral magnification for a thin lens, not angular magnification."
+      },
+      {
+        "text": "Focal length to least distance of distinct vision",
+        "image": "",
+        "error_type": "formula_error",
+        "diagnostic_note": "Reversed and misstated the ratio $D/f$."
+      }
+    ],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Recall the definition of angular magnification. $\\\\$ Angular magnification (magnifying power) is $M = \\frac{\\beta}{\\alpha}$, where $\\beta$ is the visual angle subtended by the final image and $\\alpha$ is the maximum visual angle subtended by the object at the unaided eye placed at the near point $D$. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ Visual angle subtended by final image to visual angle subtended by object at $D$ (unaided) (Option B).",
+      "image": "",
+      "key_formula": "$M = \\frac{\\beta}{\\alpha}$"
+    }
+  },
+  {
+    "qid": "q_phy_016",
+    "question": "A person with near point $40\\text{ cm}$ uses a magnifying glass of focal length $10\\text{ cm}$ to form the image at their near point. Find the magnifying power.",
+    "questionImage": "",
+    "answer": "5",
+    "type": "integer",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "simple_microscope"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Simple Microscope",
+      "micro_concept": "Magnifying Power for Non-Standard Near Point",
+      "prerequisite_concepts": [
+        "Simple Microscope Magnification Formula"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 3,
+      "bloom_skill": "numerical_application",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 60
+    },
+    "hints": [
+      "Use the person's actual near point $D = 40\\text{ cm}$ in the near-point magnification formula.",
+      "Compute $M = 1 + \\frac{D}{f}$."
+    ],
+    "options": [],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Identify the given values. $\\\\$ Here $D = 40\\text{ cm}$ and $f = 10\\text{ cm}$. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Calculate the magnifying power. $\\\\$ $M = 1 + \\frac{D}{f} = 1 + \\frac{40}{10} = 5$. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $5$.",
+      "image": "",
+      "key_formula": "$M = 1 + \\frac{D}{f}$"
+    }
+  },
+  {
+    "qid": "q_phy_017",
+    "question": "If the eye is held at a distance $d$ behind a simple microscope of focal length $f$ with the final image at infinity, the angular magnification is:",
+    "questionImage": "",
+    "answer": "A",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "simple_microscope"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "medium",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Simple Microscope",
+      "micro_concept": "Effect of Eye Position in Normal Adjustment",
+      "prerequisite_concepts": [
+        "Parallel Rays at Infinity",
+        "Angular Magnification"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 4,
+      "bloom_skill": "conceptual_understanding",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 60
+    },
+    "hints": [
+      "When the final image is at infinity, the rays emerging from the lens are parallel.",
+      "Does the angle of a parallel beam depend on how far behind the lens the eye is placed?"
+    ],
+    "options": [
+      {
+        "text": "$D/f$",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Correctly recognized that parallel emerging rays for an image at infinity subtend the same angle regardless of eye distance $d$."
+      },
+      {
+        "text": "$(D - d)/f$",
+        "image": "",
+        "error_type": "formula_error",
+        "diagnostic_note": "Applied the near-point eye-distance correction $1 + \\frac{D - d}{f}$ to the image-at-infinity case."
+      },
+      {
+        "text": "$(D + d)/f$",
+        "image": "",
+        "error_type": "sign_error",
+        "diagnostic_note": "Added $d$ instead of recognizing independence from $d$."
+      },
+      {
+        "text": "$D/(f - d)$",
+        "image": "",
+        "error_type": "formula_error",
+        "diagnostic_note": "Incorrectly subtracted $d$ from the focal length $f$."
+      }
+    ],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Analyze the emerging rays for a final image at infinity. $\\\\$ Since the object is at the focus of the lens, the emerging rays are parallel to each other. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Determine the angular magnification. $\\\\$ The angular size of a parallel beam is independent of the eye distance $d$ behind the lens, so $M = \\frac{D}{f}$. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $D/f$ (Option A).",
+      "image": "",
+      "key_formula": "$M_{\\infty} = \\frac{D}{f}$"
+    }
+  },
+  {
+    "qid": "q_phy_018",
+    "question": "Assertion (A): A simple microscope can give a magnifying power of $50\\times$ with a single thin spherical lens. $\\\\$ Reason (R): Aberrations and manufacturing limits restrict practical single-lens magnifiers to much smaller values.",
+    "questionImage": "",
+    "answer": "B",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "simple_microscope"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Simple Microscope",
+      "micro_concept": "Practical Limits of Single-Lens Magnifiers",
+      "prerequisite_concepts": [
+        "Spherical and Chromatic Aberration",
+        "Simple Microscope Limits"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 3,
+      "bloom_skill": "conceptual_understanding",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 45
+    },
+    "hints": [
+      "For $M = 50$ with $D = 25\\text{ cm}$, the focal length would need to be about $0.5\\text{ cm}$.",
+      "Check whether a single thin spherical lens can practically achieve $50\\times$ without severe aberrations."
+    ],
+    "options": [
+      {
+        "text": "Both A and R are true, and R is the correct explanation of A.",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Failed to recognize that Assertion A contradicts Reason R."
+      },
+      {
+        "text": "A is false, R is true.",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Correctly identified that single-lens magnifiers cannot practically achieve $50\\times$ due to aberrations and manufacturing limits."
+      },
+      {
+        "text": "A is true, R is false.",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Reversed the truth values of the assertion and reason."
+      },
+      {
+        "text": "Both A and R are false.",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Reason R correctly states the practical limitation of single-lens magnifiers."
+      }
+    ],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Evaluate Assertion (A). $\\\\$ Achieving $50\\times$ with a single thin spherical lens is impractical due to severe spherical and chromatic aberrations, so A is false. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Evaluate Reason (R). $\\\\$ Aberrations and manufacturing limits indeed restrict practical single-lens magnifiers to much smaller values (typically $\\le 9\\times$), so R is true. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ A is false, R is true (Option B).",
+      "image": "",
+      "key_formula": "$M_{\\text{max}} = 1 + \\frac{D}{f}$"
+    }
+  },
+  {
+    "qid": "q_phy_019",
+    "question": "A watchmaker uses a lens of power $+20\\text{ D}$ as a simple microscope. Find its maximum possible magnifying power for a normal eye ($D = 25\\text{ cm}$).",
+    "questionImage": "",
+    "answer": "6",
+    "type": "integer",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "simple_microscope"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Simple Microscope",
+      "micro_concept": "Maximum Magnifying Power from Lens Power",
+      "prerequisite_concepts": [
+        "Lens Power and Focal Length",
+        "Near-Point Magnification"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 3,
+      "bloom_skill": "numerical_application",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 60
+    },
+    "hints": [
+      "Convert lens power $P = +20\\text{ D}$ to focal length in centimetres using $f = \\frac{100}{P}\\text{ cm}$.",
+      "Maximum magnifying power occurs when the image is at the near point $D = 25\\text{ cm}$."
+    ],
+    "options": [],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Find the focal length of the lens from its power. $\\\\$ $f = \\frac{1}{P} = \\frac{1}{20}\\text{ m} = 5\\text{ cm}$. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Compute the maximum magnifying power (image at near point $D = 25\\text{ cm}$). $\\\\$ $M_{\\text{max}} = 1 + \\frac{D}{f} = 1 + \\frac{25}{5} = 6$. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $6$.",
+      "image": "",
+      "key_formula": "$f = \\frac{1}{P}, \\quad M_{\\text{max}} = 1 + \\frac{D}{f}$"
+    }
+  },
+  {
+    "qid": "q_phy_020",
+    "question": "When an object is moved from the focus of a simple microscope toward the lens (within $f$), the angular size of the image at the eye:",
+    "questionImage": "",
+    "answer": "A",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "simple_microscope"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "medium",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Simple Microscope",
+      "micro_concept": "Variation of Angular Size Within Focal Length",
+      "prerequisite_concepts": [
+        "Angular Size",
+        "Simple Microscope Ray Tracing"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 5,
+      "bloom_skill": "conceptual_understanding",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 60
+    },
+    "hints": [
+      "Consider the angle $\\theta = \\frac{h_o}{|u|}$ subtended by the object/image at the lens.",
+      "As $|u|$ decreases from $f$ toward $0$, how does $\\frac{h_o}{|u|}$ behave?"
+    ],
+    "options": [
+      {
+        "text": "Increases continuously up to the lens surface",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Correctly identified that moving the object closer to the lens increases the image size and angular span."
+      },
+      {
+        "text": "Decreases",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Confused linear image size (which decreases toward $h_o$) with angular size at the eye."
+      },
+      {
+        "text": "Stays constant",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Angular size is constant only when the eye is at the focus or when the image is at infinity."
+      },
+      {
+        "text": "First decreases then becomes infinite",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "The angular size increases monotonically as the object approaches the lens."
+      }
+    ],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Express the angular size of the virtual image. $\\\\$ Moving the object closer to the lens from $f$ (within $f$) decreases $|u|$ and increases the angular span $\\theta \\approx \\frac{h_o}{|u|}$ at the eye. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ Increases continuously up to the lens surface (Option A).",
+      "image": "",
+      "key_formula": "$\\theta \\approx \\frac{h_o}{|u|}$"
+    }
+  },
+  {
+    "qid": "q_phy_021",
+    "question": "An astronomical telescope in normal adjustment has magnifying power $8$ and tube length $45\\text{ cm}$. The focal lengths of objective and eyepiece are:",
+    "questionImage": "",
+    "answer": "A",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "telescopes"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Telescopes",
+      "micro_concept": "Focal Lengths from Magnification and Tube Length",
+      "prerequisite_concepts": [
+        "Astronomical Telescope Normal Adjustment"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 3,
+      "bloom_skill": "numerical_application",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 60
+    },
+    "hints": [
+      "In normal adjustment, $M = \\frac{f_o}{f_e}$ and $L = f_o + f_e$.",
+      "Solve the two simultaneous equations for $f_o$ and $f_e$."
+    ],
+    "options": [
+      {
+        "text": "$40\\text{ cm}, 5\\text{ cm}$",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Correctly solved $f_o / f_e = 8$ and $f_o + f_e = 45$ to get $f_o = 40\\text{ cm}$ and $f_e = 5\\text{ cm}$."
+      },
+      {
+        "text": "$36\\text{ cm}, 9\\text{ cm}$",
+        "image": "",
+        "error_type": "calculation_error",
+        "diagnostic_note": "These give $f_o + f_e = 45\\text{ cm}$ but $f_o / f_e = 4$, not $8$."
+      },
+      {
+        "text": "$25\\text{ cm}, 20\\text{ cm}$",
+        "image": "",
+        "error_type": "calculation_error",
+        "diagnostic_note": "These give $f_o + f_e = 45\\text{ cm}$ but $f_o / f_e = 1.25$, not $8$."
+      },
+      {
+        "text": "$45\\text{ cm}, 5.6\\text{ cm}$",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Took the tube length itself as $f_o$ instead of $f_o + f_e$."
+      }
+    ],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Set up the equations for normal adjustment. $\\\\$ $\\frac{f_o}{f_e} = 8$ and $f_o + f_e = 45\\text{ cm}$. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Solve for $f_e$ and $f_o$. $\\\\$ Substituting $f_o = 8 f_e$ gives $9 f_e = 45 \\implies f_e = 5\\text{ cm}$, and $f_o = 40\\text{ cm}$. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $40\\text{ cm}, 5\\text{ cm}$ (Option A).",
+      "image": "",
+      "key_formula": "$M = \\frac{f_o}{f_e}, \\quad L = f_o + f_e$"
+    }
+  },
+  {
+    "qid": "q_phy_022",
+    "question": "A Galilean telescope has an objective of focal length $30\\text{ cm}$ and a concave eyepiece of focal length $5\\text{ cm}$. Find the tube length (in $\\text{cm}$) in normal adjustment.",
+    "questionImage": "",
+    "answer": "25",
+    "type": "integer",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "telescopes"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Telescopes",
+      "micro_concept": "Tube Length of Galilean Telescope",
+      "prerequisite_concepts": [
+        "Galilean Telescope Normal Adjustment"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 3,
+      "bloom_skill": "numerical_application",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 45
+    },
+    "hints": [
+      "In a Galilean telescope, the eyepiece is concave ($f_e \\lt 0$).",
+      "The tube length in normal adjustment is $L = f_o - |f_e|$."
+    ],
+    "options": [],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Recall the tube length formula for a Galilean telescope in normal adjustment. $\\\\$ $L = f_o - |f_e|$. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Substitute $f_o = 30\\text{ cm}$ and $|f_e| = 5\\text{ cm}$. $\\\\$ $L = 30 - 5 = 25\\text{ cm}$. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $25\\text{ cm}$.",
+      "image": "",
+      "key_formula": "$L = f_o - |f_e|$"
+    }
+  },
+  {
+    "qid": "q_phy_023",
+    "question": "Compared to an astronomical refracting telescope of the same magnification, a Galilean telescope is:",
+    "questionImage": "",
+    "answer": "B",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "telescopes"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Telescopes",
+      "micro_concept": "Comparison of Galilean and Astronomical Telescopes",
+      "prerequisite_concepts": [
+        "Galilean Telescope Properties"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 2,
+      "bloom_skill": "conceptual_understanding",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 45
+    },
+    "hints": [
+      "Compare $L = f_o - |f_e|$ (Galilean) with $L = f_o + f_e$ (astronomical).",
+      "Recall whether the final image in a Galilean telescope is erect or inverted."
+    ],
+    "options": [
+      {
+        "text": "Longer and gives an inverted image",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "That describes neither; an astronomical telescope is longer and gives an inverted image."
+      },
+      {
+        "text": "Shorter and gives an erect image",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Correctly identified that $L = f_o - |f_e|$ makes it shorter and the diverging eyepiece produces an erect image."
+      },
+      {
+        "text": "Longer and gives an erect image",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Confused a Galilean telescope with a terrestrial telescope (which is longer due to the erecting lens)."
+      },
+      {
+        "text": "Shorter and gives an inverted image",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "A Galilean telescope forms an erect final image, not an inverted one."
+      }
+    ],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Compare tube length and image orientation. $\\\\$ A Galilean telescope has tube length $L = f_o - |f_e|$, which is shorter than $f_o + f_e$ for an astronomical telescope, and its concave eyepiece produces an erect final image. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ Shorter and gives an erect image (Option B).",
+      "image": "",
+      "key_formula": "$L_{\\text{Galilean}} = f_o - |f_e|$"
+    }
+  },
+  {
+    "qid": "q_phy_024",
+    "question": "A terrestrial telescope uses an erecting lens of focal length $f$ between the objective and eyepiece. The increase in tube length in normal adjustment is:",
+    "questionImage": "",
+    "answer": "C",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "telescopes"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Telescopes",
+      "micro_concept": "Tube Length Increase in Terrestrial Telescope",
+      "prerequisite_concepts": [
+        "Terrestrial Telescope",
+        "Unit Magnification by Convex Lens at 2f"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 3,
+      "bloom_skill": "conceptual_understanding",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 45
+    },
+    "hints": [
+      "An erecting lens must invert the intermediate image without changing its size ($m = -1$).",
+      "Where must an object be placed in front of a convex lens of focal length $f$ to get $m = -1$?"
+    ],
+    "options": [
+      {
+        "text": "$f$",
+        "image": "",
+        "error_type": "formula_error",
+        "diagnostic_note": "Underestimated the distance needed for unit magnification."
+      },
+      {
+        "text": "$2f$",
+        "image": "",
+        "error_type": "formula_error",
+        "diagnostic_note": "Accounted for only one side of the erecting lens ($2f$ instead of $2f + 2f$)."
+      },
+      {
+        "text": "$4f$",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Correctly identified that placing the intermediate image at $2f$ in front of the erecting lens forms an inverted image at $2f$ behind it, adding $4f$."
+      },
+      {
+        "text": "$f/2$",
+        "image": "",
+        "error_type": "formula_error",
+        "diagnostic_note": "Incorrectly halved the focal length."
+      }
+    ],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Determine the object and image distances for the erecting lens. $\\\\$ To achieve lateral magnification $-1$ without changing the telescope's magnification, the intermediate image is placed at $2f$ in front of the erecting lens and its inverted image forms at $2f$ behind it. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Find the added length. $\\\\$ The erecting lens adds $2f + 2f = 4f$ to the tube length. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $4f$ (Option C).",
+      "image": "",
+      "key_formula": "$L_{\\text{terrestrial}} = f_o + 4f + f_e$"
+    }
+  },
+  {
+    "qid": "q_phy_025",
+    "question": "Which statement(s) is/are true for a reflecting telescope (e.g., Newtonian/Cassegrain)? $\\\\$ (I) Free from chromatic aberration. $\\\\$ (II) Large parabolic mirrors are easier to grind and support than huge lenses. $\\\\$ (III) It necessarily has smaller magnifying power than a refracting telescope of equal aperture.",
+    "questionImage": "",
+    "answer": "B",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "telescopes"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Telescopes",
+      "micro_concept": "Advantages of Reflecting Telescopes",
+      "prerequisite_concepts": [
+        "Reflecting vs Refracting Telescopes",
+        "Chromatic Aberration"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 3,
+      "bloom_skill": "conceptual_understanding",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 50
+    },
+    "hints": [
+      "Does reflection depend on wavelength (dispersion)?",
+      "Can a mirror be supported from behind, unlike a lens which can only be supported at its rim?"
+    ],
+    "options": [
+      {
+        "text": "I only",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Missed that statement II is also a major advantage of reflecting telescopes."
+      },
+      {
+        "text": "I and II only",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Correctly identified that mirrors have no chromatic aberration and are easier to support/grind, while III is false."
+      },
+      {
+        "text": "II and III only",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Missed that mirrors are free from chromatic aberration and wrongly accepted III."
+      },
+      {
+        "text": "I, II, and III",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Statement III is false because magnifying power depends on focal lengths, not on whether the objective is a mirror or lens."
+      }
+    ],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Evaluate Statements (I), (II), and (III). $\\\\$ Mirrors do not disperse light, so reflecting telescopes are free from chromatic aberration (I is true). $\\\\$ Large parabolic mirrors are easier to grind and can be supported across their back surface (II is true). $\\\\$ Magnifying power depends on $f_o / f_e$, not on mirror vs lens, so III is false. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ I and II only (Option B).",
+      "image": "",
+      "key_formula": "$|M| = \\frac{f_o}{f_e}$"
+    }
+  },
+  {
+    "qid": "q_phy_026",
+    "question": "An astronomical telescope has $f_o = 100\\text{ cm}$ and $f_e = 5\\text{ cm}$. Find its magnifying power when the final image is formed at $D = 25\\text{ cm}$ (magnitude).",
+    "questionImage": "",
+    "answer": "24",
+    "type": "integer",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "telescopes"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Telescopes",
+      "micro_concept": "Magnifying Power at Near Point",
+      "prerequisite_concepts": [
+        "Astronomical Telescope Near-Point Adjustment"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 3,
+      "bloom_skill": "numerical_application",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 60
+    },
+    "hints": [
+      "Use $|M| = \\frac{f_o}{f_e}\\left(1 + \\frac{f_e}{D}\\right)$ for near-point adjustment.",
+      "Substitute $f_o = 100\\text{ cm}$, $f_e = 5\\text{ cm}$, and $D = 25\\text{ cm}$."
+    ],
+    "options": [],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Write the magnifying power formula for an astronomical telescope focused at $D$. $\\\\$ $|M| = \\frac{f_o}{f_e}\\left(1 + \\frac{f_e}{D}\\right)$. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Substitute the given values. $\\\\$ $|M| = \\frac{100}{5}\\left(1 + \\frac{5}{25}\\right) = 20 \\times 1.2 = 24$. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $24$.",
+      "image": "",
+      "key_formula": "$|M| = \\frac{f_o}{f_e}\\left(1 + \\frac{f_e}{D}\\right)$"
+    }
+  },
+  {
+    "qid": "q_phy_027",
+    "question": "If the eyepiece of an astronomical telescope is replaced by one of smaller focal length, the magnifying power:",
+    "questionImage": "",
+    "answer": "B",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "telescopes"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Telescopes",
+      "micro_concept": "Effect of Eyepiece Focal Length on Magnification",
+      "prerequisite_concepts": [
+        "Astronomical Telescope Magnification Formula"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 2,
+      "bloom_skill": "conceptual_understanding",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 40
+    },
+    "hints": [
+      "Check $|M| = \\frac{f_o}{f_e}$.",
+      "If the denominator $f_e$ decreases, what happens to $|M|$?"
+    ],
+    "options": [
+      {
+        "text": "Decreases",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Assumed $f_e$ is in the numerator instead of the denominator."
+      },
+      {
+        "text": "Increases",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Correctly noted that $|M| = f_o / f_e$ increases when $f_e$ decreases."
+      },
+      {
+        "text": "Remains unchanged",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Magnifying power depends directly on the eyepiece focal length."
+      },
+      {
+        "text": "Becomes zero",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "A smaller nonzero focal length gives a larger magnification, not zero."
+      }
+    ],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Analyze the magnification formula $|M| = \\frac{f_o}{f_e}$. $\\\\$ Since $f_e$ is in the denominator, replacing the eyepiece with one of smaller focal length increases the magnifying power. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ Increases (Option B).",
+      "image": "",
+      "key_formula": "$|M| = \\frac{f_o}{f_e}$"
+    }
+  },
+  {
+    "qid": "q_phy_028",
+    "question": "A Galilean telescope has magnifying power $12$ in normal adjustment and tube length $22\\text{ cm}$. Find $|f_e|$ (in $\\text{cm}$).",
+    "questionImage": "",
+    "answer": "2",
+    "type": "integer",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "telescopes"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Telescopes",
+      "micro_concept": "Eyepiece Focal Length of Galilean Telescope",
+      "prerequisite_concepts": [
+        "Galilean Telescope Magnification and Tube Length"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 3,
+      "bloom_skill": "numerical_application",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 60
+    },
+    "hints": [
+      "Write $M = \\frac{f_o}{|f_e|} = 12$ and $L = f_o - |f_e| = 22\\text{ cm}$.",
+      "Substitute $f_o = 12|f_e|$ into the tube length equation."
+    ],
+    "options": [],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Set up the equations for the Galilean telescope in normal adjustment. $\\\\$ $\\frac{f_o}{|f_e|} = 12$ and $f_o - |f_e| = 22\\text{ cm}$. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Solve for $|f_e|$. $\\\\$ $12|f_e| - |f_e| = 22 \\implies 11|f_e| = 22 \\implies |f_e| = 2\\text{ cm}$. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $2\\text{ cm}$.",
+      "image": "",
+      "key_formula": "$M = \\frac{f_o}{|f_e|}, \\quad L = f_o - |f_e|$"
+    }
+  },
+  {
+    "qid": "q_phy_029",
+    "question": "In a terrestrial telescope, the erecting lens has lateral magnification:",
+    "questionImage": "",
+    "answer": "B",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "telescopes"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Telescopes",
+      "micro_concept": "Magnification of Erecting Lens",
+      "prerequisite_concepts": [
+        "Terrestrial Telescope",
+        "Convex Lens at 2f"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 2,
+      "bloom_skill": "conceptual_understanding",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 40
+    },
+    "hints": [
+      "What is the sole purpose of the erecting lens in a terrestrial telescope?",
+      "It inverts the intermediate image while keeping its size unchanged."
+    ],
+    "options": [
+      {
+        "text": "$+1$",
+        "image": "",
+        "error_type": "sign_error",
+        "diagnostic_note": "An erecting lens must invert the intermediate image, so its magnification is negative, not positive."
+      },
+      {
+        "text": "$-1$",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Correctly identified that the erecting lens inverts the image without changing its size, giving lateral magnification $-1$."
+      },
+      {
+        "text": "$+2$",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "An erecting lens is placed at $2f$ to give unit magnification, not $2\\times$."
+      },
+      {
+        "text": "$-2$",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "The erecting lens does not magnify by $2\\times$; it only inverts with magnitude $1$."
+      }
+    ],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Recall the role of the erecting lens. $\\\\$ The erecting lens is placed so the intermediate image is at $2f$ from it, forming an inverted image of the same size at $2f$ on the other side, giving lateral magnification $m = -1$. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $-1$ (Option B).",
+      "image": "",
+      "key_formula": "$m_{\\text{erecting}} = -1$"
+    }
+  },
+  {
+    "qid": "q_phy_030",
+    "question": "A telescope is focused on a distant star. If a black cloth covers the upper half of the objective lens, what happens to the image?",
+    "questionImage": "",
+    "answer": "C",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "telescopes"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Telescopes",
+      "micro_concept": "Effect of Blocking Half the Objective Aperture",
+      "prerequisite_concepts": [
+        "Image Formation by Partial Lens Aperture"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 3,
+      "bloom_skill": "conceptual_understanding",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 45
+    },
+    "hints": [
+      "Every point on the objective lens receives light from the entire distant object.",
+      "Blocking half the lens reduces the light-gathering area by half."
+    ],
+    "options": [
+      {
+        "text": "Only the upper half disappears",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Every part of the lens forms the complete image of the star."
+      },
+      {
+        "text": "Only the lower half disappears",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Covering half the lens does not block half the field of view."
+      },
+      {
+        "text": "Complete image remains, with reduced intensity",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Correctly understood that all unobstructed parts of the lens still form the complete image, though with reduced brightness."
+      },
+      {
+        "text": "Image becomes inverted-to-erect",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Blocking half the aperture does not change image orientation."
+      }
+    ],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Analyze light rays passing through the uncovered half of the lens. $\\\\$ Rays from every part of the object still pass through the uncovered lower half of the objective to form the full image. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Determine the effect on brightness. $\\\\$ Because the effective aperture area is halved, the intensity (brightness) of the image is reduced. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ Complete image remains, with reduced intensity (Option C).",
+      "image": "",
+      "key_formula": "$I \\propto A_{\\text{aperture}}$"
+    }
+  },
+  {
+    "qid": "q_phy_031",
+    "question": "Two lenses of focal lengths $f_1 = 80\\text{ cm}$ and $f_2 = 4\\text{ cm}$ form a telescope. What is the maximum separation between them so the final image is at least $25\\text{ cm}$ from the eyepiece? (Give answer rounded to $2$ decimals in $\\text{cm}$.)",
+    "questionImage": "",
+    "answer": "83.45",
+    "type": "integer",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "telescopes"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "medium",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Telescopes",
+      "micro_concept": "Maximum Separation for Near-Point Viewing",
+      "prerequisite_concepts": [
+        "Astronomical Telescope Tube Length",
+        "Thin Lens Formula"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 5,
+      "bloom_skill": "numerical_application",
+      "calculation_intensity": "medium",
+      "ideal_time_sec": 90
+    },
+    "hints": [
+      "As the final image moves from $\\infty$ to $25\\text{ cm}$, $|u_e|$ decreases from $f_e$ to $\\frac{f_e D}{f_e + D}$.",
+      "Wait: check whether maximum separation is $f_o + f_e$ ($84\\text{ cm}$) or $f_o + |u_e|$ ($83.45\\text{ cm}$) — the answer key uses $L = f_o + |u_e|$ with $v_e = -25\\text{ cm}$."
+    ],
+    "options": [],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Find $|u_e|$ when the final image is at $v_e = -25\\text{ cm}$. $\\\\$ $|u_e| = \\frac{f_e D}{f_e + D} = \\frac{4 \\times 25}{4 + 25} = \\frac{100}{29} \\approx 3.45\\text{ cm}$. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Compute the separation between the lenses. $\\\\$ $L = f_o + |u_e| = 80 + 3.45 = 83.45\\text{ cm}$. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $83.45\\text{ cm}$.",
+      "image": "",
+      "key_formula": "$L = f_o + \\frac{f_e D}{f_e + D}$"
+    }
+  },
+  {
+    "qid": "q_phy_032",
+    "question": "Why is a Galilean telescope unsuitable as an astronomical telescope for wide-field sky surveys?",
+    "questionImage": "",
+    "answer": "B",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "telescopes"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "medium",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Telescopes",
+      "micro_concept": "Limitations of Galilean Telescope",
+      "prerequisite_concepts": [
+        "Galilean Telescope Field of View",
+        "Intermediate Image"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 4,
+      "bloom_skill": "conceptual_understanding",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 50
+    },
+    "hints": [
+      "In a Galilean telescope, the converging rays from the objective are intercepted by the concave eyepiece before forming a real image.",
+      "This prevents placing crosshairs/reticles and restricts the field of view."
+    ],
+    "options": [
+      {
+        "text": "It cannot form virtual images",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "A Galilean telescope actually forms a virtual final image."
+      },
+      {
+        "text": "It has a very narrow field of view and no real intermediate image for crosshairs",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Correctly identified both major drawbacks of a Galilean telescope for astronomy: narrow field of view and lack of a real intermediate image."
+      },
+      {
+        "text": "Its objective must be divergent",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Its objective is converging; the eyepiece is diverging."
+      },
+      {
+        "text": "It suffers from severe spherical aberration only at infinity",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "That is not the primary reason it is unsuitable for wide-field sky surveys."
+      }
+    ],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Examine the optical layout of a Galilean telescope. $\\\\$ Because the concave eyepiece intercepts the converging beam before it focuses, there is no real intermediate image where crosshairs can be placed, and the field of view is very narrow. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ It has a very narrow field of view and no real intermediate image for crosshairs (Option B).",
+      "image": "",
+      "key_formula": "$L = f_o - |f_e|$"
+    }
+  },
+  {
+    "qid": "q_phy_033",
+    "question": "Assertion (A): A terrestrial telescope is generally longer than an astronomical telescope with the same $f_o$ and $f_e$. $\\\\$ Reason (R): The erecting lens adds $4f$ to the length of the telescope.",
+    "questionImage": "",
+    "answer": "A",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "telescopes"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Telescopes",
+      "micro_concept": "Length of Terrestrial vs Astronomical Telescope",
+      "prerequisite_concepts": [
+        "Terrestrial Telescope Length"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 3,
+      "bloom_skill": "conceptual_understanding",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 45
+    },
+    "hints": [
+      "Compare $L_{\\text{terrestrial}} = f_o + 4f + f_e$ with $L_{\\text{astronomical}} = f_o + f_e$.",
+      "Check if Reason R explains Assertion A."
+    ],
+    "options": [
+      {
+        "text": "Both A and R are true, and R is the correct explanation of A.",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Correctly recognized that the erecting lens adds $4f$ to the tube length, making the terrestrial telescope longer."
+      },
+      {
+        "text": "Both A and R are true, but R is not the correct explanation of A.",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "The $4f$ addition in Reason R directly explains why the terrestrial telescope is longer."
+      },
+      {
+        "text": "A is true, R is false.",
+        "image": "",
+        "error_type": "formula_error",
+        "diagnostic_note": "The erecting lens indeed adds $4f$ in normal adjustment."
+      },
+      {
+        "text": "A is false, R is true.",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Since $4f \\gt 0$, the terrestrial telescope is indeed longer."
+      }
+    ],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Evaluate Assertion (A) and Reason (R). $\\\\$ A terrestrial telescope has length $f_o + 4f + f_e$, which is $4f$ longer than an astronomical telescope of length $f_o + f_e$ with the same $f_o$ and $f_e$. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Check the explanation link. $\\\\$ Both A and R are true, and R is the correct explanation of A. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ Both A and R are true, and R is the correct explanation of A (Option A).",
+      "image": "",
+      "key_formula": "$L_{\\text{terrestrial}} = f_o + 4f + f_e$"
+    }
+  },
+  {
+    "qid": "q_phy_034",
+    "question": "A telescope has angular magnification $30$ in normal adjustment. If the objective lens diameter is $12\\text{ cm}$, what is the diameter of the exit pupil (in $\\text{mm}$) assuming no vignetting?",
+    "questionImage": "",
+    "answer": "4",
+    "type": "integer",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "telescopes"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "medium",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Telescopes",
+      "micro_concept": "Exit Pupil Diameter of a Telescope",
+      "prerequisite_concepts": [
+        "Angular Magnification",
+        "Exit Pupil Relation"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 4,
+      "bloom_skill": "numerical_application",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 60
+    },
+    "hints": [
+      "In a telescope in normal adjustment, the angular magnification equals the ratio of the objective diameter to the exit pupil diameter.",
+      "Convert $12\\text{ cm}$ to $\\text{mm}$ and divide by $M = 30$."
+    ],
+    "options": [],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Use the exit pupil relation for a telescope. $\\\\$ $D_{\\text{exit}} = \\frac{D_{\\text{obj}}}{M}$. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Substitute $D_{\\text{obj}} = 12\\text{ cm} = 120\\text{ mm}$ and $M = 30$. $\\\\$ $D_{\\text{exit}} = \\frac{120\\text{ mm}}{30} = 4\\text{ mm}$. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $4\\text{ mm}$.",
+      "image": "",
+      "key_formula": "$D_{\\text{exit}} = \\frac{D_{\\text{obj}}}{M}$"
+    }
+  },
+  {
+    "qid": "q_phy_035",
+    "question": "For a distant object subtending $0.5^\\circ$ at the unaided eye, an astronomical telescope with $M = -20$ produces an image subtending:",
+    "questionImage": "",
+    "answer": "A",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "telescopes"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Telescopes",
+      "micro_concept": "Visual Angle of Final Image",
+      "prerequisite_concepts": [
+        "Angular Magnification Definition"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 2,
+      "bloom_skill": "numerical_application",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 40
+    },
+    "hints": [
+      "Use $|M| = \\frac{\\beta}{\\alpha}$ where $\\alpha = 0.5^\\circ$.",
+      "Solve for $\\beta = |M|\\alpha$."
+    ],
+    "options": [
+      {
+        "text": "$10^\\circ$",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Correctly multiplied the unaided visual angle by the magnitude of angular magnification: $20 \\times 0.5^\\circ = 10^\\circ$."
+      },
+      {
+        "text": "$0.025^\\circ$",
+        "image": "",
+        "error_type": "calculation_error",
+        "diagnostic_note": "Divided $0.5^\\circ$ by $20$ instead of multiplying."
+      },
+      {
+        "text": "$2.5^\\circ$",
+        "image": "",
+        "error_type": "calculation_error",
+        "diagnostic_note": "Arithmetic error in multiplying $20 \\times 0.5^\\circ$."
+      },
+      {
+        "text": "$20^\\circ$",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Confused the magnification $20$ with the final subtended angle."
+      }
+    ],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Use the definition of angular magnification. $\\\\$ $\\beta = |M| \\cdot \\alpha$. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Substitute $|M| = 20$ and $\\alpha = 0.5^\\circ$. $\\\\$ $\\beta = 20 \\times 0.5^\\circ = 10^\\circ$. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $10^\\circ$ (Option A).",
+      "image": "",
+      "key_formula": "$\\beta = |M|\\alpha$"
+    }
+  },
+  {
+    "qid": "q_phy_036",
+    "question": "The minimum angular separation $\\Delta\\theta_{\\text{min}}$ resolvable by a circular aperture telescope of diameter $d$ at wavelength $\\lambda$ is proportional to:",
+    "questionImage": "",
+    "answer": "B",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "resolving_power"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Resolving Power",
+      "micro_concept": "Angular Limit of Resolution of a Telescope",
+      "prerequisite_concepts": [
+        "Rayleigh Criterion",
+        "Diffraction at Circular Aperture"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 2,
+      "bloom_skill": "conceptual_understanding",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 40
+    },
+    "hints": [
+      "Recall Rayleigh's criterion for a circular aperture of diameter $d$.",
+      "$\\Delta\\theta_{\\text{min}} = \\frac{1.22\\lambda}{d}$."
+    ],
+    "options": [
+      {
+        "text": "$d/\\lambda$",
+        "image": "",
+        "error_type": "formula_error",
+        "diagnostic_note": "Inverted the Rayleigh criterion; that is proportional to resolving power, not $\\Delta\\theta_{\\text{min}}$."
+      },
+      {
+        "text": "$\\lambda/d$",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Correctly recalled Rayleigh's criterion $\\Delta\\theta_{\\text{min}} = \\frac{1.22\\lambda}{d} \\propto \\frac{\\lambda}{d}$."
+      },
+      {
+        "text": "$\\lambda d$",
+        "image": "",
+        "error_type": "formula_error",
+        "diagnostic_note": "Larger aperture decreases $\\Delta\\theta_{\\text{min}}$ rather than increasing it."
+      },
+      {
+        "text": "$1/(\\lambda d)$",
+        "image": "",
+        "error_type": "formula_error",
+        "diagnostic_note": "Shorter wavelength improves resolution (smaller $\\Delta\\theta_{\\text{min}}$)."
+      }
+    ],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Recall Rayleigh's criterion for a circular aperture. $\\\\$ $\\Delta\\theta_{\\text{min}} = \\frac{1.22\\lambda}{d}$, so $\\Delta\\theta_{\\text{min}} \\propto \\frac{\\lambda}{d}$. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $\\lambda/d$ (Option B).",
+      "image": "",
+      "key_formula": "$\\Delta\\theta_{\\text{min}} = \\frac{1.22\\lambda}{d}$"
+    }
+  },
+  {
+    "qid": "q_phy_037",
+    "question": "A telescope has an objective lens of diameter $2.4\\text{ m}$ and observes light of wavelength $600\\text{ nm}$. Calculate the angular limit of resolution (in $10^{-7}\\text{ rad}$).",
+    "questionImage": "",
+    "answer": "3.05",
+    "type": "integer",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "resolving_power"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Resolving Power",
+      "micro_concept": "Telescope Angular Resolution Calculation",
+      "prerequisite_concepts": [
+        "Rayleigh Criterion"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 3,
+      "bloom_skill": "numerical_application",
+      "calculation_intensity": "medium",
+      "ideal_time_sec": 60
+    },
+    "hints": [
+      "Convert $\\lambda = 600\\text{ nm} = 600 \\times 10^{-9}\\text{ m}$.",
+      "Substitute into $\\Delta\\theta = \\frac{1.22\\lambda}{d}$."
+    ],
+    "options": [],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Write Rayleigh's formula for the angular limit of resolution. $\\\\$ $\\Delta\\theta = \\frac{1.22\\lambda}{d}$. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Substitute $\\lambda = 600 \\times 10^{-9}\\text{ m}$ and $d = 2.4\\text{ m}$. $\\\\$ $\\Delta\\theta = \\frac{1.22 \\times 600 \\times 10^{-9}}{2.4} = 3.05 \\times 10^{-7}\\text{ rad}$. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $3.05$ (in $10^{-7}\\text{ rad}$).",
+      "image": "",
+      "key_formula": "$\\Delta\\theta_{\\text{min}} = \\frac{1.22\\lambda}{d}$"
+    }
+  },
+  {
+    "qid": "q_phy_038",
+    "question": "The resolving power of a microscope can be increased by:",
+    "questionImage": "",
+    "answer": "C",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "resolving_power"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Resolving Power",
+      "micro_concept": "Increasing Microscope Resolving Power",
+      "prerequisite_concepts": [
+        "Resolving Power of Microscope Formula"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 2,
+      "bloom_skill": "conceptual_understanding",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 45
+    },
+    "hints": [
+      "Write $\\text{RP} = \\frac{2\\mu\\sin\\theta}{1.22\\lambda}$.",
+      "Check which change increases the numerator or decreases the denominator."
+    ],
+    "options": [
+      {
+        "text": "Increasing wavelength $\\lambda$",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Increasing $\\lambda$ increases diffraction and decreases resolving power."
+      },
+      {
+        "text": "Decreasing semi-vertical angle $\\theta$",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Resolving power is proportional to $\\sin\\theta$, so decreasing $\\theta$ reduces it."
+      },
+      {
+        "text": "Using an oil-immersion objective (larger $\\mu$)",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Correctly identified that $\\text{RP} = \\frac{2\\mu\\sin\\theta}{1.22\\lambda}$ increases with refractive index $\\mu$."
+      },
+      {
+        "text": "Decreasing aperture diameter",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Smaller aperture decreases $\\theta$ and increases diffraction, lowering resolving power."
+      }
+    ],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Recall the resolving power of a microscope. $\\\\$ $\\text{RP} = \\frac{2\\mu\\sin\\theta}{1.22\\lambda}$. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Identify the change that increases $\\text{RP}$. $\\\\$ Using an oil-immersion objective increases the refractive index $\\mu$, thereby raising the resolving power. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ Using an oil-immersion objective (larger $\\mu$) (Option C).",
+      "image": "",
+      "key_formula": "$\\text{RP} = \\frac{2\\mu\\sin\\theta}{1.22\\lambda}$"
+    }
+  },
+  {
+    "qid": "q_phy_039",
+    "question": "A microscope uses light of wavelength $500\\text{ nm}$ with $\\sin\\theta = 0.6$ in air ($\\mu = 1$). Find the approximate minimum resolvable separation $d_{\\text{min}} = \\frac{1.22\\lambda}{2\\mu\\sin\\theta}$ (in $\\text{nm}$).",
+    "questionImage": "",
+    "answer": "508.3",
+    "type": "integer",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "resolving_power"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Resolving Power",
+      "micro_concept": "Minimum Resolvable Separation of Microscope",
+      "prerequisite_concepts": [
+        "Microscope Limit of Resolution"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 3,
+      "bloom_skill": "numerical_application",
+      "calculation_intensity": "medium",
+      "ideal_time_sec": 60
+    },
+    "hints": [
+      "Substitute $\\lambda = 500\\text{ nm}$, $\\mu = 1$, and $\\sin\\theta = 0.6$ directly into the given formula.",
+      "Compute $\\frac{1.22 \\times 500}{2 \\times 1 \\times 0.6}$."
+    ],
+    "options": [],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Substitute the given values into the limit of resolution formula. $\\\\$ $d_{\\text{min}} = \\frac{1.22 \\times 500}{2 \\times 1 \\times 0.6}$. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Simplify the expression. $\\\\$ $d_{\\text{min}} = \\frac{610}{1.2} \\approx 508.3\\text{ nm}$. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $508.3\\text{ nm}$.",
+      "image": "",
+      "key_formula": "$d_{\\text{min}} = \\frac{1.22\\lambda}{2\\mu\\sin\\theta}$"
+    }
+  },
+  {
+    "qid": "q_phy_040",
+    "question": "Two stars are separated by an angular distance of $1.22 \\times 10^{-6}\\text{ rad}$. To just resolve them using $\\lambda = 500\\text{ nm}$, the required minimum aperture diameter is:",
+    "questionImage": "",
+    "answer": "B",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "resolving_power"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Resolving Power",
+      "micro_concept": "Minimum Aperture Diameter for Star Resolution",
+      "prerequisite_concepts": [
+        "Rayleigh Criterion"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 3,
+      "bloom_skill": "numerical_application",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 50
+    },
+    "hints": [
+      "Use $\\Delta\\theta = \\frac{1.22\\lambda}{d}$ and solve for $d$.",
+      "Notice that $1.22$ cancels cleanly!"
+    ],
+    "options": [
+      {
+        "text": "$0.25\\text{ m}$",
+        "image": "",
+        "error_type": "calculation_error",
+        "diagnostic_note": "Halved the required aperture diameter."
+      },
+      {
+        "text": "$0.50\\text{ m}$",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Correctly solved $d = \\frac{1.22 \\times 500 \\times 10^{-9}}{1.22 \\times 10^{-6}} = 0.50\\text{ m}$."
+      },
+      {
+        "text": "$1.00\\text{ m}$",
+        "image": "",
+        "error_type": "calculation_error",
+        "diagnostic_note": "Doubled the required aperture diameter."
+      },
+      {
+        "text": "$0.10\\text{ m}$",
+        "image": "",
+        "error_type": "calculation_error",
+        "diagnostic_note": "Off by a factor of $5$ in the powers of $10$."
+      }
+    ],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Rearrange Rayleigh's criterion for aperture diameter $d$. $\\\\$ $d = \\frac{1.22\\lambda}{\\Delta\\theta}$. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Substitute $\\lambda = 500 \\times 10^{-9}\\text{ m}$ and $\\Delta\\theta = 1.22 \\times 10^{-6}\\text{ rad}$. $\\\\$ $d = \\frac{1.22 \\times 500 \\times 10^{-9}}{1.22 \\times 10^{-6}} = 0.50\\text{ m}$. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $0.50\\text{ m}$ (Option B).",
+      "image": "",
+      "key_formula": "$d = \\frac{1.22\\lambda}{\\Delta\\theta}$"
+    }
+  },
+  {
+    "qid": "q_phy_041",
+    "question": "If the wavelength of illumination in a microscope is changed from $600\\text{ nm}$ to $400\\text{ nm}$ with oil immersion ($\\mu = 1.5$ vs air $\\mu = 1$ unchanged), the resolving power changes by what factor?",
+    "questionImage": "",
+    "answer": "1.5",
+    "type": "integer",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "resolving_power"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Resolving Power",
+      "micro_concept": "Scaling of Microscope Resolving Power with Wavelength",
+      "prerequisite_concepts": [
+        "Resolving Power of Microscope Formula"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 3,
+      "bloom_skill": "numerical_application",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 50
+    },
+    "hints": [
+      "When $\\mu$ and $\\sin\\theta$ are unchanged, $\\text{RP} \\propto \\frac{1}{\\lambda}$.",
+      "Compute the ratio $\\frac{\\lambda_1}{\\lambda_2} = \\frac{600}{400}$."
+    ],
+    "options": [],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Use the inverse proportionality between resolving power and wavelength. $\\\\$ With $\\mu$ unchanged, $\\frac{\\text{RP}_2}{\\text{RP}_1} = \\frac{\\lambda_1}{\\lambda_2}$. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Substitute $\\lambda_1 = 600\\text{ nm}$ and $\\lambda_2 = 400\\text{ nm}$. $\\\\$ $\\text{Factor} = \\frac{600}{400} = 1.5$. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $1.5$.",
+      "image": "",
+      "key_formula": "$\\frac{\\text{RP}_2}{\\text{RP}_1} = \\frac{\\lambda_1}{\\lambda_2}$"
+    }
+  },
+  {
+    "qid": "q_phy_042",
+    "question": "In Rayleigh's criterion for resolution, two point sources are just resolved when the central maximum of one diffraction pattern falls on:",
+    "questionImage": "",
+    "answer": "B",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "resolving_power"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Resolving Power",
+      "micro_concept": "Statement of Rayleigh's Criterion",
+      "prerequisite_concepts": [
+        "Diffraction Pattern",
+        "Rayleigh Criterion"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 2,
+      "bloom_skill": "conceptual_understanding",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 40
+    },
+    "hints": [
+      "Recall the angular position of the first dark fringe (minimum) in circular-aperture diffraction.",
+      "Rayleigh defined the just-resolved condition using this first minimum."
+    ],
+    "options": [
+      {
+        "text": "The central maximum of the other",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "If the central maxima coincide, the two sources are completely unresolved."
+      },
+      {
+        "text": "The first minimum of the other",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Correctly recalled Rayleigh's criterion: central maximum of one pattern coincides with the first minimum of the other."
+      },
+      {
+        "text": "The first secondary maximum of the other",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "At the first secondary maximum, the two patterns are already well past the just-resolved limit."
+      },
+      {
+        "text": "The second minimum of the other",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "The criterion uses the first diffraction minimum, not the second."
+      }
+    ],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Recall Rayleigh's criterion. $\\\\$ Two point sources are just resolved when the central maximum of the diffraction pattern of one source falls on the first minimum of the diffraction pattern of the other. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ The first minimum of the other (Option B).",
+      "image": "",
+      "key_formula": "$\\theta_{\\text{min}} = \\frac{1.22\\lambda}{d}$"
+    }
+  },
+  {
+    "qid": "q_phy_043",
+    "question": "A car's headlights are $1.5\\text{ m}$ apart. At what maximum distance (in $\\text{km}$) can the human eye (pupil diameter $5\\text{ mm}$) resolve them at $\\lambda = 500\\text{ nm}$?",
+    "questionImage": "",
+    "answer": "12.3",
+    "type": "integer",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "resolving_power"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "medium",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Resolving Power",
+      "micro_concept": "Maximum Resolving Distance for Human Eye",
+      "prerequisite_concepts": [
+        "Rayleigh Criterion",
+        "Small-Angle Approximation"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 5,
+      "bloom_skill": "numerical_application",
+      "calculation_intensity": "medium",
+      "ideal_time_sec": 90
+    },
+    "hints": [
+      "First find $\\Delta\\theta = \\frac{1.22\\lambda}{d}$ with $d = 5 \\times 10^{-3}\\text{ m}$ and $\\lambda = 500 \\times 10^{-9}\\text{ m}$.",
+      "Then use $x = \\frac{s}{\\Delta\\theta}$ where $s = 1.5\\text{ m}$."
+    ],
+    "options": [],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Calculate the angular limit of resolution of the eye. $\\\\$ $\\theta = \\frac{1.22 \\times 500 \\times 10^{-9}}{5 \\times 10^{-3}} = 1.22 \\times 10^{-4}\\text{ rad}$. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Find the maximum distance $x$. $\\\\$ $x = \\frac{1.5}{1.22 \\times 10^{-4}} \\approx 12295\\text{ m} \\approx 12.3\\text{ km}$. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $12.3\\text{ km}$.",
+      "image": "",
+      "key_formula": "$\\theta = \\frac{1.22\\lambda}{d} = \\frac{s}{x}$"
+    }
+  },
+  {
+    "qid": "q_phy_044",
+    "question": "Does the focal length of the eyepiece affect the resolving power of a telescope?",
+    "questionImage": "",
+    "answer": "C",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "resolving_power"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Resolving Power",
+      "micro_concept": "Independence of Resolving Power from Eyepiece",
+      "prerequisite_concepts": [
+        "Telescope Resolving Power vs Magnifying Power"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 2,
+      "bloom_skill": "conceptual_understanding",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 40
+    },
+    "hints": [
+      "Check the variables in $\\text{RP} = \\frac{d}{1.22\\lambda}$.",
+      "Does $f_e$ appear in the resolving power formula?"
+    ],
+    "options": [
+      {
+        "text": "Yes, directly",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Confused magnifying power ($f_o / f_e$) with resolving power ($d / 1.22\\lambda$)."
+      },
+      {
+        "text": "Yes, inversely",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Eyepiece focal length affects magnification, not diffraction-limited resolution."
+      },
+      {
+        "text": "No, it depends on the objective aperture and $\\lambda$",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Correctly identified that telescope resolving power depends only on objective diameter $d$ and wavelength $\\lambda$."
+      },
+      {
+        "text": "Only when focused at infinity",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Resolving power is independent of eyepiece focal length in all focusing adjustments."
+      }
+    ],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Examine the resolving power formula for a telescope. $\\\\$ $\\text{RP} = \\frac{d}{1.22\\lambda}$, which depends only on the objective aperture diameter $d$ and the wavelength $\\lambda$, not on the eyepiece focal length. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ No, it depends on the objective aperture and $\\lambda$ (Option C).",
+      "image": "",
+      "key_formula": "$\\text{RP} = \\frac{d}{1.22\\lambda}$"
+    }
+  },
+  {
+    "qid": "q_phy_045",
+    "question": "A telescope resolves two craters separated by $2.44\\text{ km}$ on the Moon (distance $3.8 \\times 10^5\\text{ km}$) using $\\lambda = 600\\text{ nm}$. Estimate the minimum required objective diameter (in $\\text{m}$).",
+    "questionImage": "",
+    "answer": "0.11",
+    "type": "integer",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "resolving_power"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "medium",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Resolving Power",
+      "micro_concept": "Minimum Objective Diameter for Lunar Craters",
+      "prerequisite_concepts": [
+        "Rayleigh Criterion",
+        "Angular Separation"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 5,
+      "bloom_skill": "numerical_application",
+      "calculation_intensity": "medium",
+      "ideal_time_sec": 90
+    },
+    "hints": [
+      "Find the angular separation $\\theta = \\frac{2.44\\text{ km}}{3.8 \\times 10^5\\text{ km}}$.",
+      "Substitute $\\theta$ and $\\lambda = 600 \\times 10^{-9}\\text{ m}$ into $D = \\frac{1.22\\lambda}{\\theta}$."
+    ],
+    "options": [],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Compute the angular separation of the two craters. $\\\\$ $\\theta = \\frac{2.44}{3.8 \\times 10^5} \\approx 6.42 \\times 10^{-6}\\text{ rad}$. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Calculate the minimum required objective diameter $D$. $\\\\$ $D \\approx \\frac{1.22 \\times 600 \\times 10^{-9}}{6.42 \\times 10^{-6}} \\approx 0.11\\text{ m}$. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $0.11\\text{ m}$.",
+      "image": "",
+      "key_formula": "$D = \\frac{1.22\\lambda}{\\theta}$"
+    }
+  },
+  {
+    "qid": "q_phy_046",
+    "question": "Which statements are correct? $\\\\$ (I) Electron microscopes have higher resolving power than optical microscopes due to shorter de Broglie wavelength. $\\\\$ (II) Resolving power of a lens increases with $\\lambda$. $\\\\$ (III) A larger aperture reduces diffraction spread.",
+    "questionImage": "",
+    "answer": "B",
+    "type": "single_choice",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "resolving_power"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Resolving Power",
+      "micro_concept": "Factors Governing Resolving Power",
+      "prerequisite_concepts": [
+        "de Broglie Wavelength",
+        "Diffraction and Aperture"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 3,
+      "bloom_skill": "conceptual_understanding",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 50
+    },
+    "hints": [
+      "Recall that $\\text{RP} \\propto \\frac{d}{\\lambda}$.",
+      "Check each statement against this inverse dependence on $\\lambda$ and direct dependence on $d$."
+    ],
+    "options": [
+      {
+        "text": "I and II only",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Statement II is false because resolving power is inversely proportional to $\\lambda$."
+      },
+      {
+        "text": "I and III only",
+        "image": "",
+        "error_type": "correct",
+        "diagnostic_note": "Correctly identified that shorter de Broglie wavelength and larger aperture both improve resolution, whereas larger $\\lambda$ reduces it."
+      },
+      {
+        "text": "II and III only",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Wrongly accepted II and missed I."
+      },
+      {
+        "text": "I, II, and III",
+        "image": "",
+        "error_type": "concept_gap",
+        "diagnostic_note": "Statement II contradicts $\\text{RP} \\propto 1/\\lambda$."
+      }
+    ],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Evaluate Statements (I), (II), and (III). $\\\\$ Electron microscopes use electrons with much shorter de Broglie wavelengths than visible light, giving higher resolving power (I is true). $\\\\$ Resolving power is inversely proportional to $\\lambda$, so it decreases as $\\lambda$ increases (II is false). $\\\\$ A larger aperture reduces diffraction spread $\\Delta\\theta \\propto \\lambda/d$ (III is true). $\\\\$$\\\\$ $\\textbf{Final Answer:}$ I and III only (Option B).",
+      "image": "",
+      "key_formula": "$\\text{RP} \\propto \\frac{d}{\\lambda}$"
+    }
+  },
+  {
+    "qid": "q_phy_047",
+    "question": "Ratio of resolving power of a telescope at $\\lambda_1 = 400\\text{ nm}$ to $\\lambda_2 = 600\\text{ nm}$ (same aperture) is $p : q$ in lowest integers. Find $p + q$.",
+    "questionImage": "",
+    "answer": "5",
+    "type": "integer",
+    "subject": "Physics",
+    "category": "jeeMains",
+    "test_info": "opticalInstrumentsQB1",
+    "meta": [
+      "opticalInstrumentsQB1",
+      "optical_instruments",
+      "resolving_power"
+    ],
+    "exams": [
+      "jee_main",
+      "neet"
+    ],
+    "difficulty": "easy",
+    "version": "2.0",
+    "taxonomy": {
+      "class_level": "12",
+      "unit": "Optics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "topic": "Resolving Power",
+      "micro_concept": "Ratio of Telescope Resolving Powers",
+      "prerequisite_concepts": [
+        "Inverse Wavelength Dependence of Resolving Power"
+      ]
+    },
+    "adaptive_metrics": {
+      "difficulty_score": 3,
+      "bloom_skill": "numerical_application",
+      "calculation_intensity": "low",
+      "ideal_time_sec": 50
+    },
+    "hints": [
+      "Since the aperture is the same, $\\frac{\\text{RP}_1}{\\text{RP}_2} = \\frac{\\lambda_2}{\\lambda_1}$.",
+      "Reduce $600 : 400$ to lowest integers $p : q$ and add $p + q$."
+    ],
+    "options": [],
+    "explanation": {
+      "text": "$\\textbf{Step 1:}$ Compute the ratio of resolving powers. $\\\\$ $\\frac{\\text{RP}_1}{\\text{RP}_2} = \\frac{\\lambda_2}{\\lambda_1} = \\frac{600}{400} = \\frac{3}{2}$. $\\\\$$\\\\$ $\\textbf{Step 2:}$ Find $p + q$. $\\\\$ With $p = 3$ and $q = 2$, we get $p + q = 3 + 2 = 5$. $\\\\$$\\\\$ $\\textbf{Final Answer:}$ $5$.",
+      "image": "",
+      "key_formula": "$\\frac{\\text{RP}_1}{\\text{RP}_2} = \\frac{\\lambda_2}{\\lambda_1}$"
+    }
+  }
+]

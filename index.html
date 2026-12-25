@@ -267,6 +267,112 @@
       margin-top: 10px;
     }
     .hidden { display: none !important; }
+
+    /* Diagnostic End Screen Styles */
+    .report-section {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .report-section h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .trajectory-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+    }
+    .traj-metric { flex: 1; min-width: 150px; }
+    .traj-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .traj-value { font-size: 20px; font-weight: 800; margin-top: 2px; }
+    .traj-delta { font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 999px; display: inline-block; margin-left: 6px; }
+    .delta-up { background: var(--success-bg); color: var(--success); }
+    .delta-flat { background: #e2e8f0; color: #334155; }
+    .delta-down { background: var(--danger-bg); color: var(--danger); }
+    .dna-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .dna-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .err-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .err-label { width: 125px; font-weight: 600; color: var(--text); }
+    .err-bar-bg { flex: 1; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .err-bar-fill { height: 100%; border-radius: 999px; }
+    .err-count { width: 28px; text-align: right; font-weight: 700; color: var(--muted); }
+    .alert-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    .alert-chip.guess { background: var(--warn-bg); color: #92400e; border: 1px solid #fcd34d; }
+    .alert-chip.speed { background: #eff6ff; color: #1e40af; border: 1px solid #93c5fd; }
+    .alert-chip.ok { background: var(--success-bg); color: #065f46; border: 1px solid #6ee7b7; }
+    .prereq-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .prereq-tag {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: #334155;
+      font-weight: 600;
+    }
+    .priority-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .priority-bucket {
+      border-radius: 10px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border);
+    }
+    .priority-bucket.red { background: var(--danger-bg); border-color: #fca5a5; }
+    .priority-bucket.amber { background: var(--warn-bg); border-color: #fcd34d; }
+    .priority-bucket.green { background: var(--success-bg); border-color: #6ee7b7; }
+    .priority-bucket h4 { margin: 0 0 8px; font-size: 14px; }
+    .priority-bucket ul { margin: 0; padding-left: 18px; font-size: 13px; }
+    .priority-bucket li { margin-bottom: 4px; }
+    .timeline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+    .t-badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .t-badge.ok { background: var(--success-bg); color: #065f46; border: 1px solid #6ee7b7; }
+    .t-badge.bad { background: var(--danger-bg); color: #991b1b; border: 1px solid #fca5a5; }
+    .t-badge.skip { background: var(--warn-bg); color: #92400e; border: 1px solid #fcd34d; }
+    .t-arrow { color: #94a3b8; font-size: 11px; }
+    .stat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
   </style>
 </head>
 <body>
@@ -383,24 +489,51 @@
     <!-- SUMMARY / COMPLETION SCREEN -->
     <div id="summaryView" class="card hidden">
       <h2 id="summaryHeading">Exercise Completed</h2>
-      <p id="summaryMessage" style="font-size:15px;"></p>
+      <p id="summaryMessage" style="font-size:15px; margin-bottom:8px;"></p>
 
-      <div class="summary-grid" id="summaryStats"></div>
+      <!-- 1. Executive Scoreboard -->
+      <div class="report-section" style="border-top:none; padding-top:4px; margin-top:8px;">
+        <h3>1. Where Do I Stand? — Executive Scoreboard</h3>
+        <div class="summary-grid" id="summaryStats"></div>
+      </div>
 
-      <h3>Topic-by-Topic Breakdown</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Topic</th>
-            <th>Main Status</th>
-            <th>Start Diff</th>
-            <th>Adaptive Qs Practiced</th>
-            <th>Outcome</th>
-          </tr>
-        </thead>
-        <tbody id="summaryTableBody"></tbody>
-      </table>
+      <!-- 2. Trajectory Metrics -->
+      <div class="report-section">
+        <h3>2. How Much Did I Improve? — Trajectory</h3>
+        <div class="trajectory-banner" id="trajectoryBanner"></div>
+      </div>
+
+      <!-- 3. Error & Behavior DNA -->
+      <div class="report-section">
+        <h3>3. Why Am I Losing Marks? — Error & Behavior DNA</h3>
+        <div class="dna-grid" id="errorDnaGrid"></div>
+      </div>
+
+      <!-- 4. 3-Bucket Topic Priority Matrix -->
+      <div class="report-section">
+        <h3>4. What Should I Do Next? — Topic Priority Matrix</h3>
+        <div class="priority-grid" id="priorityMatrix"></div>
+      </div>
+
+      <!-- Topic-by-Topic Table with Mini-Timeline -->
+      <div class="report-section">
+        <h3>Topic-by-Topic Breakdown</h3>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Topic</th>
+                <th>Main Status</th>
+                <th>Difficulty Shift</th>
+                <th>Attempt Timeline</th>
+                <th>Outcome</th>
+              </tr>
+            </thead>
+            <tbody id="summaryTableBody"></tbody>
+          </table>
+        </div>
+      </div>
 
       <div class="row" style="margin-top:20px;">
         <button id="restartBtn" type="button">Choose Another Chapter</button>
@@ -709,6 +842,10 @@
           userAnswer: null,
           isCorrect: null,
           timeTaken: 0,
+          idealTime: chosen.adaptive_metrics?.ideal_time_sec ?? 60,
+          errorType: null,
+          microConcept: chosen.taxonomy?.micro_concept || null,
+          prerequisites: chosen.taxonomy?.prerequisite_concepts || [],
           scenario: null,
           adaptiveHistory: [],
           outcomeNote: "Pending"
@@ -946,6 +1083,14 @@
       renderInputs(q, true, userAns);
       $("submitRow").classList.add("hidden");
 
+      // Determine error_type for wrong MCQ selections (diagnostic telemetry only)
+      let errorType = null;
+      if (!isCorrect && q.type === "single_choice") {
+        const letters = ["A", "B", "C", "D"];
+        const chosenObj = (q.options || [])[letters.indexOf(userAns)];
+        errorType = chosenObj?.error_type || "concept_gap";
+      }
+
       // Record state
       const mItem = session.mainExercise[session.mainIndex];
       if (session.mode === "MAIN") {
@@ -953,14 +1098,22 @@
         mItem.userAnswer = userAns;
         mItem.isCorrect = isCorrect;
         mItem.timeTaken = timeTaken;
+        mItem.idealTime = ideal;
+        mItem.errorType = errorType;
+        mItem.microConcept = q.taxonomy?.micro_concept || null;
+        mItem.prerequisites = q.taxonomy?.prerequisite_concepts || [];
         mItem.scenario = scenario;
         mItem.outcomeNote = isCorrect ? `Solved in Main (${timeTaken}s)` : `Missed in Main (${timeTaken}s)`;
       } else {
         mItem.adaptiveHistory.push({
           qid: q.qid,
-          difficulty: q.adaptive_metrics?.difficulty_score,
+          difficulty: q.adaptive_metrics?.difficulty_score ?? 4,
           isCorrect,
           timeTaken,
+          idealTime: ideal,
+          errorType,
+          microConcept: q.taxonomy?.micro_concept || null,
+          prerequisites: q.taxonomy?.prerequisite_concepts || [],
           scenario
         });
       }
@@ -1277,34 +1430,285 @@
       $("summaryView").classList.remove("hidden");
 
       if (completedAll) {
-        $("summaryHeading").textContent = "Main Exercise Completed!";
+        $("summaryHeading").textContent = "Chapter Diagnostic Report Card";
         $("summaryMessage").textContent = "Congratulations, you have completed the main exercise. Hope you have learned something today.";
       } else {
-        $("summaryHeading").textContent = "Exercise Ended Early";
-        $("summaryMessage").textContent = "You exited the exercise before attempting all questions in the main exercise. Here is your progress so far:";
+        $("summaryHeading").textContent = "Chapter Diagnostic Report (Ended Early)";
+        $("summaryMessage").textContent = "You exited the exercise before attempting all questions in the main exercise. Here is your analysis so far:";
       }
 
-      const mainCompleted = session.mainExercise.filter(i => i.status === "completed").length;
-      const mainCorrect = session.mainExercise.filter(i => i.isCorrect === true).length;
-      const adaptiveTotal = session.mainExercise.reduce((acc, i) => acc + i.adaptiveHistory.length, 0);
+      // Collect all attempted questions (Main completed + Adaptive follow-ups)
+      const allAttempts = [];
+      const mainAttempts = [];
+      const adaptiveAttempts = [];
+
+      session.mainExercise.forEach(item => {
+        if (item.status === "completed") {
+          const entry = {
+            difficulty: item.question.adaptive_metrics?.difficulty_score ?? 4,
+            isCorrect: item.isCorrect === true,
+            timeTaken: item.timeTaken,
+            idealTime: item.idealTime || item.question.adaptive_metrics?.ideal_time_sec || 60,
+            scenario: item.scenario,
+            errorType: item.errorType,
+            microConcept: item.microConcept,
+            prerequisites: item.prerequisites || []
+          };
+          mainAttempts.push(entry);
+          allAttempts.push(entry);
+        }
+        item.adaptiveHistory.forEach(h => {
+          adaptiveAttempts.push(h);
+          allAttempts.push(h);
+        });
+      });
+
+      // --- 1. Executive Scoreboard ---
+      let totalWeight = 0;
+      let earnedWeight = 0;
+      let fluentCount = 0;
+      let ratioSum = 0;
+      let peakCleared = 0;
+      let diffSum = 0;
+
+      allAttempts.forEach(a => {
+        const w = a.difficulty || 4;
+        totalWeight += w;
+        diffSum += w;
+        if (a.scenario === "b") {
+          earnedWeight += w * 1.0;
+          fluentCount++;
+        } else if (a.scenario === "c") {
+          earnedWeight += w * 0.75;
+        }
+        if (a.isCorrect && w > peakCleared) peakCleared = w;
+        ratioSum += (a.timeTaken / (a.idealTime || 60));
+      });
+
+      const readiness = totalWeight > 0 ? Math.round((earnedWeight / totalWeight) * 100) : 0;
+      const fluencyRate = allAttempts.length > 0 ? Math.round((fluentCount / allAttempts.length) * 100) : 0;
+      const avgRatio = allAttempts.length > 0 ? (ratioSum / allAttempts.length) : 0;
+      const avgDiff = allAttempts.length > 0 ? (diffSum / allAttempts.length).toFixed(1) : "-";
+
+      let paceLabel = "No attempts";
+      if (allAttempts.length > 0) {
+        if (avgRatio < 0.7) paceLabel = "Rushing";
+        else if (avgRatio <= 1.5) paceLabel = "On Pace";
+        else paceLabel = "Too Slow";
+      }
 
       $("summaryStats").innerHTML = `
-        <div class="stat-tile"><div class="stat-val">${mainCompleted} / ${session.mainExercise.length}</div><div class="stat-lbl">Main Topics Attempted</div></div>
-        <div class="stat-tile"><div class="stat-val">${mainCorrect} / ${mainCompleted || 0}</div><div class="stat-lbl">Main Baseline Accuracy</div></div>
-        <div class="stat-tile"><div class="stat-val">${adaptiveTotal}</div><div class="stat-lbl">Adaptive Follow-Up Qs</div></div>
-        <div class="stat-tile"><div class="stat-val">${session.seenQids.size}</div><div class="stat-lbl">Total Unique Qs Seen</div></div>
+        <div class="stat-tile">
+          <div class="stat-val">${readiness}<span style="font-size:14px; font-weight:600; color:var(--muted);">/100</span></div>
+          <div class="stat-lbl">Chapter Readiness Score</div>
+          <div class="stat-sub">Difficulty & speed weighted</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-val">${fluencyRate}%</div>
+          <div class="stat-lbl">Fluency Rate</div>
+          <div class="stat-sub">${fluentCount}/${allAttempts.length} fast & correct</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-val">${allAttempts.length > 0 ? avgRatio.toFixed(2) + "×" : "-"}</div>
+          <div class="stat-lbl">Time Efficiency Ratio</div>
+          <div class="stat-sub">${paceLabel} (ideal = 1.0×)</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-val">${peakCleared > 0 ? peakCleared + "/10" : "-"}</div>
+          <div class="stat-lbl">Peak Difficulty Cleared</div>
+          <div class="stat-sub">Avg Q difficulty: ${avgDiff}/10</div>
+        </div>
       `;
 
-      $("summaryTableBody").innerHTML = session.mainExercise.map((item, idx) => `
-        <tr>
-          <td>${idx + 1}</td>
-          <td><strong>${item.topic}</strong></td>
-          <td>${item.status.toUpperCase()}${item.isCorrect === true ? " (Correct)" : item.isCorrect === false ? " (Incorrect)" : ""}</td>
-          <td>${item.question.adaptive_metrics?.difficulty_score ?? "-"}/10</td>
-          <td>${item.adaptiveHistory.length}</td>
-          <td>${item.outcomeNote}</td>
-        </tr>
-      `).join("");
+      // --- 2. Trajectory Metrics ---
+      const mainCorrect = mainAttempts.filter(a => a.isCorrect).length;
+      const mainAcc = mainAttempts.length > 0 ? Math.round((mainCorrect / mainAttempts.length) * 100) : null;
+      const adapCorrect = adaptiveAttempts.filter(a => a.isCorrect).length;
+      const adapAcc = adaptiveAttempts.length > 0 ? Math.round((adapCorrect / adaptiveAttempts.length) * 100) : null;
+
+      let accDeltaHtml = "";
+      if (mainAcc !== null && adapAcc !== null) {
+        const diff = adapAcc - mainAcc;
+        const cls = diff > 0 ? "delta-up" : diff < 0 ? "delta-down" : "delta-flat";
+        const sign = diff > 0 ? "+" : "";
+        accDeltaHtml = `<span class="traj-delta ${cls}">${sign}${diff}% vs Main</span>`;
+      }
+
+      $("trajectoryBanner").innerHTML = `
+        <div class="traj-metric">
+          <div class="traj-label">Cold Start (Main Exercise)</div>
+          <div class="traj-value">${mainAcc !== null ? mainAcc + "%" : "—"} <span style="font-size:13px; font-weight:500; color:var(--muted);">(${mainCorrect}/${mainAttempts.length})</span></div>
+        </div>
+        <div class="traj-metric">
+          <div class="traj-label">Follow-Up (Adaptive Loops)</div>
+          <div class="traj-value">${adapAcc !== null ? adapAcc + "%" : "—"} <span style="font-size:13px; font-weight:500; color:var(--muted);">(${adapCorrect}/${adaptiveAttempts.length})</span> ${accDeltaHtml}</div>
+        </div>
+        <div class="traj-metric">
+          <div class="traj-label">Total Unique Qs Seen</div>
+          <div class="traj-value">${session.seenQids.size} <span style="font-size:13px; font-weight:500; color:var(--muted);">(${mainAttempts.length} main + ${adaptiveAttempts.length} adaptive)</span></div>
+        </div>
+      `;
+
+      // --- 3. Error & Behavior DNA ---
+      const errCounts = {
+        concept_gap: 0,
+        formula_error: 0,
+        sign_error: 0,
+        calculation_error: 0
+      };
+      let guessRiskCount = 0;
+      let speedBottleneckCount = 0;
+      const prereqSet = new Set();
+
+      allAttempts.forEach(a => {
+        if (a.scenario === "d") guessRiskCount++;
+        if (a.scenario === "c") speedBottleneckCount++;
+        if (!a.isCorrect) {
+          if (a.errorType && errCounts.hasOwnProperty(a.errorType)) {
+            errCounts[a.errorType]++;
+          }
+          if (a.prerequisites && a.prerequisites.length > 0) {
+            a.prerequisites.forEach(p => prereqSet.add(p));
+          } else if (a.microConcept) {
+            prereqSet.add(a.microConcept);
+          }
+        }
+      });
+
+      const maxErr = Math.max(1, ...Object.values(errCounts));
+      const errMeta = [
+        { key: "concept_gap", label: "Concept Gap", color: "#dc2626" },
+        { key: "formula_error", label: "Formula Error", color: "#d97706" },
+        { key: "sign_error", label: "Sign Error", color: "#7c3aed" },
+        { key: "calculation_error", label: "Calculation Error", color: "#2563eb" }
+      ];
+      const totalTaggedErrs = Object.values(errCounts).reduce((a, b) => a + b, 0);
+
+      const errBarsHtml = totalTaggedErrs === 0
+        ? `<div style="font-size:13px; color:var(--muted);">No tagged MCQ errors recorded in this session.</div>`
+        : errMeta.map(m => {
+            const pct = Math.round((errCounts[m.key] / maxErr) * 100);
+            return `
+              <div class="err-row">
+                <div class="err-label">${m.label}</div>
+                <div class="err-bar-bg"><div class="err-bar-fill" style="width:${pct}%; background:${m.color};"></div></div>
+                <div class="err-count">${errCounts[m.key]}</div>
+              </div>
+            `;
+          }).join("");
+
+      const alertsHtml = `
+        <div>
+          ${guessRiskCount > 0 ? `<span class="alert-chip guess">Guessing Risk: ${guessRiskCount} rushed miss(es)</span>` : ""}
+          ${speedBottleneckCount > 0 ? `<span class="alert-chip speed">Speed Bottleneck: ${speedBottleneckCount} slow correct</span>` : ""}
+          ${guessRiskCount === 0 && speedBottleneckCount === 0 ? `<span class="alert-chip ok">Pacing looks balanced across attempts</span>` : ""}
+        </div>
+      `;
+
+      const prereqList = [...prereqSet].slice(0, 10);
+      const prereqHtml = prereqList.length > 0
+        ? `<div style="margin-top:10px; font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase;">Revise These Concepts / Prerequisites</div>
+           <div class="prereq-list">${prereqList.map(p => `<span class="prereq-tag">${p}</span>`).join("")}</div>`
+        : `<div style="margin-top:10px; font-size:13px; color:var(--muted);">No prerequisite gaps flagged.</div>`;
+
+      $("errorDnaGrid").innerHTML = `
+        <div class="dna-card">
+          <div style="font-size:13px; font-weight:700; margin-bottom:10px;">Mistake Categories (MCQs)</div>
+          ${errBarsHtml}
+        </div>
+        <div class="dna-card">
+          <div style="font-size:13px; font-weight:700; margin-bottom:10px;">Pacing & Revision Targets</div>
+          ${alertsHtml}
+          ${prereqHtml}
+        </div>
+      `;
+
+      // --- 4. 3-Bucket Topic Priority Matrix & Detailed Table ---
+      const redTopics = [];
+      const amberTopics = [];
+      const greenTopics = [];
+
+      const rowsHtml = session.mainExercise.map((item, idx) => {
+        const startDiff = item.question.adaptive_metrics?.difficulty_score ?? 4;
+        const topicAttempts = [];
+        if (item.status === "completed") {
+          topicAttempts.push({ difficulty: startDiff, isCorrect: item.isCorrect === true, scenario: item.scenario, status: "done" });
+        } else if (item.status === "skipped") {
+          topicAttempts.push({ difficulty: startDiff, isCorrect: null, scenario: "a", status: "skipped" });
+        }
+        item.adaptiveHistory.forEach(h => {
+          topicAttempts.push({ difficulty: h.difficulty ?? 4, isCorrect: h.isCorrect === true, scenario: h.scenario, status: "done" });
+        });
+
+        const clearedDiffs = topicAttempts.filter(t => t.status === "done" && t.isCorrect).map(t => t.difficulty);
+        const peakTopicDiff = clearedDiffs.length > 0 ? Math.max(...clearedDiffs) : null;
+
+        let shiftHtml = `<span>D${startDiff} → —</span>`;
+        let shiftVal = 0;
+        if (peakTopicDiff !== null) {
+          shiftVal = peakTopicDiff - startDiff;
+          const cls = shiftVal > 0 ? "delta-up" : shiftVal < 0 ? "delta-down" : "delta-flat";
+          const arrow = shiftVal > 0 ? `+${shiftVal} ↑` : shiftVal < 0 ? `${shiftVal} ↓` : `0 →`;
+          shiftHtml = `<strong>${startDiff} → ${peakTopicDiff}</strong> <span class="traj-delta ${cls}">${arrow}</span>`;
+        }
+
+        // Priority bucket classification
+        const hasHitFloor = item.outcomeNote && item.outcomeNote.includes("floor");
+        const hasSlowOrRush = topicAttempts.some(t => t.scenario === "c" || t.scenario === "d");
+        const missedMain = item.status === "completed" && !item.isCorrect;
+
+        if (item.status === "completed" || item.status === "skipped") {
+          if (item.status === "skipped" || hasHitFloor || (missedMain && shiftVal < 0) || (missedMain && peakTopicDiff === null)) {
+            redTopics.push(item.topic);
+          } else if (hasSlowOrRush) {
+            amberTopics.push(item.topic);
+          } else if ((item.scenario === "b" && item.isCorrect) || (peakTopicDiff !== null && peakTopicDiff >= 7)) {
+            greenTopics.push(item.topic);
+          } else {
+            amberTopics.push(item.topic);
+          }
+        }
+
+        // Visual Mini-Timeline
+        const timelineHtml = topicAttempts.length === 0
+          ? `<span style="color:var(--muted); font-size:12px;">Not attempted</span>`
+          : `<div class="timeline">${topicAttempts.map(t => {
+              if (t.status === "skipped") return `<span class="t-badge skip">D${t.difficulty} Skip</span>`;
+              return `<span class="t-badge ${t.isCorrect ? "ok" : "bad"}">D${t.difficulty}${t.isCorrect ? "✓" : "✗"}</span>`;
+            }).join(`<span class="t-arrow">→</span>`)}</div>`;
+
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${item.topic}</strong></td>
+            <td>${item.status.toUpperCase()}${item.isCorrect === true ? " (Correct)" : item.isCorrect === false ? " (Incorrect)" : ""}</td>
+            <td>${shiftHtml}</td>
+            <td>${timelineHtml}</td>
+            <td>${item.outcomeNote}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const renderBucket = (arr, emptyMsg) => arr.length === 0
+        ? `<div style="font-size:12px; color:var(--muted);">${emptyMsg}</div>`
+        : `<ul>${arr.map(t => `<li>${t}</li>`).join("")}</ul>`;
+
+      $("priorityMatrix").innerHTML = `
+        <div class="priority-bucket red">
+          <h4>Needs Concept Revision (${redTopics.length})</h4>
+          ${renderBucket(redTopics, "None — great foundation!")}
+        </div>
+        <div class="priority-bucket amber">
+          <h4>Needs Speed / Focus Practice (${amberTopics.length})</h4>
+          ${renderBucket(amberTopics, "None flagged.")}
+        </div>
+        <div class="priority-bucket green">
+          <h4>Exam Ready / Strong (${greenTopics.length})</h4>
+          ${renderBucket(greenTopics, "Complete more topics fast & accurately.")}
+        </div>
+      `;
+
+      $("summaryTableBody").innerHTML = rowsHtml;
     }
 
     $("restartBtn").addEventListener("click", () => {

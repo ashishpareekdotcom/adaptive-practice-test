@@ -373,6 +373,119 @@
     .t-badge.skip { background: var(--warn-bg); color: #92400e; border: 1px solid #fcd34d; }
     .t-arrow { color: #94a3b8; font-size: 11px; }
     .stat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Section 3 Expandable Question Accordions */
+    .dna-accordion {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .dna-accordion summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      user-select: none;
+      transition: background 0.15s;
+    }
+    .dna-accordion summary:hover { background: #f1f5f9; }
+    .dna-accordion summary::-webkit-details-marker { display: none; }
+    .dna-accordion summary::after {
+      content: "▸";
+      margin-left: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      transition: transform 0.15s;
+    }
+    .dna-accordion[open] summary::after {
+      transform: rotate(90deg);
+    }
+    .dna-accordion .acc-body {
+      border-top: 1px solid var(--border);
+      padding: 10px 12px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .dna-q-item {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .dna-q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .dna-q-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .dna-q-pill.main-tag { background: #dbeafe; color: #1e40af; }
+    .dna-q-pill.adap-tag { background: var(--loop-bg); color: var(--loop); }
+    .dna-q-pill.time-bad { background: var(--warn-bg); color: #92400e; }
+    .dna-q-pill.time-slow { background: #eff6ff; color: #1e40af; }
+    .dna-q-stem {
+      color: var(--text);
+      white-space: pre-line;
+    }
+    .dna-q-img {
+      max-width: 100%;
+      max-height: 180px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-top: 6px;
+      display: block;
+    }
+    .alert-acc {
+      border-radius: 8px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    .alert-acc.guess { border: 1px solid #fcd34d; background: var(--warn-bg); }
+    .alert-acc.speed { border: 1px solid #93c5fd; background: #eff6ff; }
+    .alert-acc summary {
+      color: var(--text);
+      font-weight: 700;
+    }
+    .alert-acc.guess summary { color: #92400e; }
+    .alert-acc.speed summary { color: #1e40af; }
+    .prereq-acc {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      margin-bottom: 6px;
+      overflow: hidden;
+    }
+    .prereq-acc summary {
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+    }
+    .prereq-acc .prereq-count {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #475569;
+    }
   </style>
 </head>
 <body>
@@ -1107,6 +1220,8 @@
       } else {
         mItem.adaptiveHistory.push({
           qid: q.qid,
+          question: q,
+          userAnswer: userAns,
           difficulty: q.adaptive_metrics?.difficulty_score ?? 4,
           isCorrect,
           timeTaken,
@@ -1445,6 +1560,10 @@
       session.mainExercise.forEach(item => {
         if (item.status === "completed") {
           const entry = {
+            sourceMode: "MAIN",
+            topic: item.topic,
+            question: item.question,
+            userAnswer: item.userAnswer,
             difficulty: item.question.adaptive_metrics?.difficulty_score ?? 4,
             isCorrect: item.isCorrect === true,
             timeTaken: item.timeTaken,
@@ -1458,8 +1577,13 @@
           allAttempts.push(entry);
         }
         item.adaptiveHistory.forEach(h => {
-          adaptiveAttempts.push(h);
-          allAttempts.push(h);
+          const hEntry = {
+            ...h,
+            sourceMode: "ADAPTIVE",
+            topic: item.topic
+          };
+          adaptiveAttempts.push(hEntry);
+          allAttempts.push(hEntry);
         });
       });
 
@@ -1549,75 +1673,147 @@
         </div>
       `;
 
-      // --- 3. Error & Behavior DNA ---
-      const errCounts = {
-        concept_gap: 0,
-        formula_error: 0,
-        sign_error: 0,
-        calculation_error: 0
+      // --- 3. Error & Behavior DNA (with expandable question lists) ---
+      const errGroups = {
+        concept_gap: [],
+        formula_error: [],
+        sign_error: [],
+        calculation_error: []
       };
-      let guessRiskCount = 0;
-      let speedBottleneckCount = 0;
-      const prereqSet = new Set();
+      const guessRiskItems = [];
+      const speedBottleneckItems = [];
+      const prereqGroups = new Map();
 
       allAttempts.forEach(a => {
-        if (a.scenario === "d") guessRiskCount++;
-        if (a.scenario === "c") speedBottleneckCount++;
+        if (a.scenario === "d") guessRiskItems.push(a);
+        if (a.scenario === "c") speedBottleneckItems.push(a);
         if (!a.isCorrect) {
-          if (a.errorType && errCounts.hasOwnProperty(a.errorType)) {
-            errCounts[a.errorType]++;
+          if (a.errorType && errGroups.hasOwnProperty(a.errorType)) {
+            errGroups[a.errorType].push(a);
           }
           if (a.prerequisites && a.prerequisites.length > 0) {
-            a.prerequisites.forEach(p => prereqSet.add(p));
+            a.prerequisites.forEach(p => {
+              if (!prereqGroups.has(p)) prereqGroups.set(p, []);
+              prereqGroups.get(p).push(a);
+            });
           } else if (a.microConcept) {
-            prereqSet.add(a.microConcept);
+            if (!prereqGroups.has(a.microConcept)) prereqGroups.set(a.microConcept, []);
+            prereqGroups.get(a.microConcept).push(a);
           }
         }
       });
 
-      const maxErr = Math.max(1, ...Object.values(errCounts));
+      const renderMiniQuestionCard = (a) => {
+        const q = a.question || {};
+        const modeCls = a.sourceMode === "MAIN" ? "main-tag" : "adap-tag";
+        const modeLbl = a.sourceMode === "MAIN" ? "Main" : "Adaptive";
+        const timeCls = a.scenario === "d" ? "time-bad" : a.scenario === "c" ? "time-slow" : "";
+        const imgHtml = (q.questionImage && q.questionImage.trim() !== "")
+          ? `<img src="${q.questionImage}" class="dna-q-img" alt="Question diagram" />`
+          : "";
+        return `
+          <div class="dna-q-item">
+            <div class="dna-q-meta">
+              <span class="dna-q-pill ${modeCls}">${modeLbl}</span>
+              <span class="dna-q-pill">${a.topic || q.taxonomy?.topic || "General"}</span>
+              <span class="dna-q-pill">D${a.difficulty}/10</span>
+              <span class="dna-q-pill ${timeCls}">${a.timeTaken}s / ${a.idealTime}s</span>
+            </div>
+            <div class="dna-q-stem">${q.question || a.qid || ""}</div>
+            ${imgHtml}
+          </div>
+        `;
+      };
+
       const errMeta = [
         { key: "concept_gap", label: "Concept Gap", color: "#dc2626" },
         { key: "formula_error", label: "Formula Error", color: "#d97706" },
         { key: "sign_error", label: "Sign Error", color: "#7c3aed" },
         { key: "calculation_error", label: "Calculation Error", color: "#2563eb" }
       ];
-      const totalTaggedErrs = Object.values(errCounts).reduce((a, b) => a + b, 0);
+      const maxErr = Math.max(1, ...errMeta.map(m => errGroups[m.key].length));
+      const totalTaggedErrs = errMeta.reduce((acc, m) => acc + errGroups[m.key].length, 0);
 
       const errBarsHtml = totalTaggedErrs === 0
         ? `<div style="font-size:13px; color:var(--muted);">No tagged MCQ errors recorded in this session.</div>`
         : errMeta.map(m => {
-            const pct = Math.round((errCounts[m.key] / maxErr) * 100);
+            const list = errGroups[m.key];
+            const pct = Math.round((list.length / maxErr) * 100);
+            if (list.length === 0) {
+              return `
+                <div class="err-row" style="padding:4px 12px; opacity:0.65;">
+                  <div class="err-label">${m.label}</div>
+                  <div class="err-bar-bg"><div class="err-bar-fill" style="width:0%; background:${m.color};"></div></div>
+                  <div class="err-count">0</div>
+                </div>
+              `;
+            }
             return `
-              <div class="err-row">
-                <div class="err-label">${m.label}</div>
-                <div class="err-bar-bg"><div class="err-bar-fill" style="width:${pct}%; background:${m.color};"></div></div>
-                <div class="err-count">${errCounts[m.key]}</div>
-              </div>
+              <details class="dna-accordion">
+                <summary>
+                  <div class="err-label">${m.label}</div>
+                  <div class="err-bar-bg"><div class="err-bar-fill" style="width:${pct}%; background:${m.color};"></div></div>
+                  <div class="err-count">${list.length}</div>
+                </summary>
+                <div class="acc-body">
+                  ${list.map(renderMiniQuestionCard).join("")}
+                </div>
+              </details>
             `;
           }).join("");
 
-      const alertsHtml = `
-        <div>
-          ${guessRiskCount > 0 ? `<span class="alert-chip guess">Guessing Risk: ${guessRiskCount} rushed miss(es)</span>` : ""}
-          ${speedBottleneckCount > 0 ? `<span class="alert-chip speed">Speed Bottleneck: ${speedBottleneckCount} slow correct</span>` : ""}
-          ${guessRiskCount === 0 && speedBottleneckCount === 0 ? `<span class="alert-chip ok">Pacing looks balanced across attempts</span>` : ""}
-        </div>
-      `;
+      let alertsHtml = "";
+      if (guessRiskItems.length > 0) {
+        alertsHtml += `
+          <details class="dna-accordion alert-acc guess">
+            <summary>
+              <span style="flex:1;">Guessing Risk: ${guessRiskItems.length} rushed miss(es)</span>
+            </summary>
+            <div class="acc-body">
+              ${guessRiskItems.map(renderMiniQuestionCard).join("")}
+            </div>
+          </details>
+        `;
+      }
+      if (speedBottleneckItems.length > 0) {
+        alertsHtml += `
+          <details class="dna-accordion alert-acc speed">
+            <summary>
+              <span style="flex:1;">Speed Bottleneck: ${speedBottleneckItems.length} slow correct</span>
+            </summary>
+            <div class="acc-body">
+              ${speedBottleneckItems.map(renderMiniQuestionCard).join("")}
+            </div>
+          </details>
+        `;
+      }
+      if (guessRiskItems.length === 0 && speedBottleneckItems.length === 0) {
+        alertsHtml = `<span class="alert-chip ok">Pacing looks balanced across attempts</span>`;
+      }
 
-      const prereqList = [...prereqSet].slice(0, 10);
-      const prereqHtml = prereqList.length > 0
-        ? `<div style="margin-top:10px; font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase;">Revise These Concepts / Prerequisites</div>
-           <div class="prereq-list">${prereqList.map(p => `<span class="prereq-tag">${p}</span>`).join("")}</div>`
+      const prereqEntries = [...prereqGroups.entries()].slice(0, 10);
+      const prereqHtml = prereqEntries.length > 0
+        ? `<div style="margin-top:12px; margin-bottom:6px; font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase;">Revise These Concepts / Prerequisites (click to expand)</div>
+           ${prereqEntries.map(([name, items]) => `
+             <details class="dna-accordion prereq-acc">
+               <summary>
+                 <span>${name}</span>
+                 <span class="prereq-count">${items.length} Q${items.length > 1 ? "s" : ""}</span>
+               </summary>
+               <div class="acc-body">
+                 ${items.map(renderMiniQuestionCard).join("")}
+               </div>
+             </details>
+           `).join("")}`
         : `<div style="margin-top:10px; font-size:13px; color:var(--muted);">No prerequisite gaps flagged.</div>`;
 
       $("errorDnaGrid").innerHTML = `
         <div class="dna-card">
-          <div style="font-size:13px; font-weight:700; margin-bottom:10px;">Mistake Categories (MCQs)</div>
+          <div style="font-size:13px; font-weight:700; margin-bottom:10px;">Mistake Categories (MCQs — click to view questions)</div>
           ${errBarsHtml}
         </div>
         <div class="dna-card">
-          <div style="font-size:13px; font-weight:700; margin-bottom:10px;">Pacing & Revision Targets</div>
+          <div style="font-size:13px; font-weight:700; margin-bottom:10px;">Pacing & Revision Targets (click to view questions)</div>
           ${alertsHtml}
           ${prereqHtml}
         </div>
@@ -1709,6 +1905,7 @@
       `;
 
       $("summaryTableBody").innerHTML = rowsHtml;
+      renderMath($("summaryView"));
     }
 
     $("restartBtn").addEventListener("click", () => {
@@ -1719,8 +1916,7 @@
     // --- AUTO-LOAD QUESTION BANK FROM REPO ON GITHUB PAGES ---Add json file names here in the same format
     const BANK_FILES = ["./ray-optics-qb-1.json",
                        "./ray-optics-instruments.json",
-                       "./limits-normalized.json",
-                       "./Continuity-and-Differentiability-Combined.json"];
+                       "./limits-normalized.json"];
 
     async function autoLoadQuestionBank() {
       const statusEl = $("bankStatus");

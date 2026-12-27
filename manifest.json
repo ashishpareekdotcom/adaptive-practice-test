@@ -28,6 +28,21 @@
     "subject": "Physics",
     "chapter": "Optical Instruments",
     "file": "./ray-optics-instruments.json"
+  },
+  {
+    "subject": "Physics",
+    "chapter": "Magnetic Effects of Current",
+    "file": "./Magnetic Effects of Current-combined.json"
+  },
+  {
+    "subject": "Physics",
+    "chapter": "Electromagnetic Induction",
+    "file": "./Electromagnetic Induction-combined.json"
+  },
+  {
+    "subject": "Physics",
+    "chapter": "Magnetic Properties of Matter",
+    "file": "./Magnetic Properties of Matter-combined.json"
   }
   
 ]

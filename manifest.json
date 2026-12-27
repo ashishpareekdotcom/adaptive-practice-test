@@ -18,5 +18,16 @@
     "subject": "Maths",
     "chapter": "Three Dimensional Geometry",
     "file": "./normalized_3d.json"
+  },
+  {
+    "subject": "Physics",
+    "chapter": "Ray Optics",
+    "file": "./ray-optics-qb-1.json"
+  },
+  {
+    "subject": "Physics",
+    "chapter": "Optical Instruments",
+    "file": "./ray-optics-instruments.json"
   }
+  
 ]

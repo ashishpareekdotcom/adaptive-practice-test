@@ -796,6 +796,9 @@
 
     const CALC_RANK = { low: 1, medium: 2, high: 3 };
 
+    let manifestEntries = [];
+    let chapterCache = {}; // file -> parsed questions array
+    let isManifestMode = false;
     let questionBank = [];
     let session = null;
     let timerInterval = null;
@@ -875,13 +878,23 @@
     }
 
     function loadQuestions(arr, label) {
+      isManifestMode = false;
       questionBank = arr;
       $("bankStatus").innerHTML = `<strong>Loaded:</strong> ${label}`;
       populateChapterDropdowns();
     }
 
+    function loadManifest(entries) {
+      isManifestMode = true;
+      manifestEntries = entries;
+      $("bankStatus").innerHTML = `<strong>Ready:</strong> ${entries.length} chapter(s) available. Select a chapter to load its questions.`;
+      populateChapterDropdowns();
+    }
+
     function populateChapterDropdowns() {
-      const subjects = [...new Set(questionBank.map(q => q.subject || "General"))].sort();
+      const subjects = isManifestMode
+        ? [...new Set(manifestEntries.map(e => e.subject || "General"))].sort()
+        : [...new Set(questionBank.map(q => q.subject || "General"))].sort();
       const subjSel = $("subjectSelect");
       subjSel.innerHTML = subjects.map(s => `<option value="${s}">${s}</option>`).join("");
       subjSel.onchange = updateChapterList;
@@ -891,22 +904,35 @@
 
     function updateChapterList() {
       const subj = $("subjectSelect").value;
-      const inSubj = questionBank.filter(q => (q.subject || "General") === subj);
-      const chapMap = new Map();
-
-      inSubj.forEach(q => {
-        const chap = (q.taxonomy && q.taxonomy.chapter) ? q.taxonomy.chapter : "Uncategorized";
-        const top = (q.taxonomy && q.taxonomy.topic) ? q.taxonomy.topic : "General";
-        if (!chapMap.has(chap)) chapMap.set(chap, { count: 0, topics: new Set() });
-        chapMap.get(chap).count++;
-        chapMap.get(chap).topics.add(top);
-      });
-
       const chapSel = $("chapterSelect");
-      const sortedChaps = [...chapMap.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-      chapSel.innerHTML = sortedChaps.map(([chap, info]) =>
-        `<option value="${chap.replace(/"/g, "&quot;")}">${chap} (${info.topics.size} topics, ${info.count} Qs)</option>`
-      ).join("");
+
+      if (isManifestMode) {
+        const sorted = manifestEntries
+          .filter(e => (e.subject || "General") === subj)
+          .sort((a, b) => a.chapter.localeCompare(b.chapter));
+        chapSel.innerHTML = sorted.map(e => {
+          const cached = chapterCache[e.file];
+          if (cached) {
+            const topicCount = new Set(cached.map(q => q.taxonomy?.topic || "General")).size;
+            return `<option value="${e.chapter.replace(/"/g, "&quot;")}" data-file="${e.file.replace(/"/g, "&quot;")}">${e.chapter} (${topicCount} topics, ${cached.length} Qs)</option>`;
+          }
+          return `<option value="${e.chapter.replace(/"/g, "&quot;")}" data-file="${e.file.replace(/"/g, "&quot;")}">${e.chapter}</option>`;
+        }).join("");
+      } else {
+        const inSubj = questionBank.filter(q => (q.subject || "General") === subj);
+        const chapMap = new Map();
+        inSubj.forEach(q => {
+          const chap = (q.taxonomy && q.taxonomy.chapter) ? q.taxonomy.chapter : "Uncategorized";
+          const top = (q.taxonomy && q.taxonomy.topic) ? q.taxonomy.topic : "General";
+          if (!chapMap.has(chap)) chapMap.set(chap, { count: 0, topics: new Set() });
+          chapMap.get(chap).count++;
+          chapMap.get(chap).topics.add(top);
+        });
+        const sortedChaps = [...chapMap.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+        chapSel.innerHTML = sortedChaps.map(([chap, info]) =>
+          `<option value="${chap.replace(/"/g, "&quot;")}">${chap} (${info.topics.size} topics, ${info.count} Qs)</option>`
+        ).join("");
+      }
 
       chapSel.onchange = updateChapterPreview;
       updateChapterPreview();
@@ -915,16 +941,74 @@
     function updateChapterPreview() {
       const subj = $("subjectSelect").value;
       const chap = $("chapterSelect").value;
-      const qs = questionBank.filter(q => (q.subject || "General") === subj && (q.taxonomy?.chapter || "Uncategorized") === chap);
-      const topics = [...new Set(qs.map(q => q.taxonomy?.topic || "General"))];
-      $("chapterPreview").innerHTML = `Main Exercise will contain <strong>${topics.length} starting question(s)</strong> across topics: <em>${topics.join(", ")}</em>.`;
+      if (isManifestMode) {
+        const entry = manifestEntries.find(e => (e.subject || "General") === subj && e.chapter === chap);
+        const cached = entry && chapterCache[entry.file];
+        if (cached) {
+          const topics = [...new Set(cached.map(q => q.taxonomy?.topic || "General"))];
+          $("chapterPreview").innerHTML = `Loaded <strong>${cached.length} questions</strong> — Main Exercise has <strong>${topics.length} starting question(s)</strong> across topics: <em>${topics.join(", ")}</em>.`;
+        } else {
+          $("chapterPreview").innerHTML = `Click <strong>Start Practice Exercise</strong> to load this chapter.`;
+        }
+      } else {
+        const qs = questionBank.filter(q => (q.subject || "General") === subj && (q.taxonomy?.chapter || "Uncategorized") === chap);
+        const topics = [...new Set(qs.map(q => q.taxonomy?.topic || "General"))];
+        $("chapterPreview").innerHTML = `Main Exercise will contain <strong>${topics.length} starting question(s)</strong> across topics: <em>${topics.join(", ")}</em>.`;
+      }
     }
 
     // --- SESSION INITIALIZATION ---
-    $("startExerciseBtn").addEventListener("click", () => {
+    $("startExerciseBtn").addEventListener("click", async () => {
       const subj = $("subjectSelect").value;
       const chap = $("chapterSelect").value;
-      const pool = questionBank.filter(q => (q.subject || "General") === subj && (q.taxonomy?.chapter || "Uncategorized") === chap);
+      let pool = [];
+
+      if (isManifestMode) {
+        const entry = manifestEntries.find(e => (e.subject || "General") === subj && e.chapter === chap);
+        if (!entry) {
+          alert("Could not find manifest entry for the selected chapter.");
+          return;
+        }
+        const btn = $("startExerciseBtn");
+        const prevText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Loading chapter...";
+        try {
+          if (chapterCache[entry.file]) {
+            pool = chapterCache[entry.file];
+          } else {
+            const res = await fetch(entry.file);
+            if (!res.ok) throw new Error(`HTTP ${res.status} loading ${entry.file}`);
+            const parsed = await res.json();
+            const arr = Array.isArray(parsed) ? parsed : (parsed.questions || []);
+            const seen = new Set();
+            let dupes = 0;
+            pool = arr.map(q => {
+              let qid = q.qid;
+              if (seen.has(qid)) {
+                dupes++;
+                qid = `${q.test_info || "file"}_${qid}_${dupes}`;
+              }
+              seen.add(qid);
+              return qid === q.qid ? q : { ...q, qid };
+            });
+            chapterCache[entry.file] = pool;
+          }
+        } catch (err) {
+          alert(`Failed to load chapter (${entry.file}): ${err.message}`);
+          return;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = prevText;
+        }
+      } else {
+        pool = questionBank.filter(q => (q.subject || "General") === subj && (q.taxonomy?.chapter || "Uncategorized") === chap);
+      }
+
+      if (!pool || pool.length === 0) {
+        alert("No questions found in this chapter.");
+        return;
+      }
 
       // Group by unique topic and pick baseline question closest to difficulty_score = 4, tie-break low calc intensity
       const byTopic = new Map();
@@ -1913,44 +1997,24 @@
       $("setupView").classList.remove("hidden");
     });
 
-    // --- AUTO-LOAD QUESTION BANK FROM REPO ON GITHUB PAGES ---Add json file names here in the same format
-    const BANK_FILES = ["./ray-optics-qb-1.json",
-                       "./ray-optics-instruments.json",
-                       "./limits-normalized.json",
-                       "./3d_combined.json",
-                       "./vector_combined.json",
-                       "./Continuity-and-Differentiability-Combined.json"];
+    // --- AUTO-LOAD MANIFEST ONLY (CHAPTER JSON LOADED ON START) ---
+    const MANIFEST_URL = "./manifest.json";
 
     async function autoLoadQuestionBank() {
       const statusEl = $("bankStatus");
       try {
-        let merged = [];
-        const seen = new Set();
-        let dupes = 0;
-
-        for (const path of BANK_FILES) {
-          const res = await fetch(path);
-          if (!res.ok) throw new Error(`HTTP ${res.status} loading ${path}`);
-          const parsed = await res.json();
-          const arr = Array.isArray(parsed) ? parsed : (parsed.questions || []);
-          arr.forEach(q => {
-            const copy = JSON.parse(JSON.stringify(q));
-            if (seen.has(copy.qid)) {
-              dupes++;
-              copy.qid = `${copy.test_info || "file"}_${copy.qid}_${dupes}`;
-            }
-            seen.add(copy.qid);
-            merged.push(copy);
-          });
+        const res = await fetch(MANIFEST_URL);
+        if (!res.ok) throw new Error(`HTTP ${res.status} loading ${MANIFEST_URL}`);
+        const entries = await res.json();
+        if (!Array.isArray(entries) || entries.length === 0) {
+          throw new Error("manifest.json is empty.");
         }
-
-        if (merged.length === 0) throw new Error("Question bank file is empty.");
-        loadQuestions(merged, `${merged.length} questions ready for practice.`);
+        loadManifest(entries);
         statusEl.style.background = "#ecfdf5";
         statusEl.style.borderColor = "#6ee7b7";
         statusEl.style.color = "#065f46";
       } catch (err) {
-        statusEl.innerHTML = `Could not auto-load question bank (<code>${err.message}</code>). Open <strong>Teacher / Custom JSON Upload</strong> below to load a file manually.`;
+        statusEl.innerHTML = `Could not auto-load <code>${MANIFEST_URL}</code> (<code>${err.message}</code>). Open <strong>Teacher / Custom JSON Upload</strong> below to load a file manually.`;
         statusEl.style.background = "#fffbeb";
         statusEl.style.borderColor = "#fcd34d";
         statusEl.style.color = "#92400e";

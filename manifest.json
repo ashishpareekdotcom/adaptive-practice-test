@@ -1,0 +1,22 @@
+[
+  {
+    "subject": "Maths",
+    "chapter": "Limits",
+    "file": "./normalized_limits_bank.json"
+  },
+  {
+    "subject": "Maths",
+    "chapter": "Limits, Continuity & Differentiability",
+    "file": "./normalized_continuity_differentiability.json"
+  },
+  {
+    "subject": "Maths",
+    "chapter": "Vector Algebra",
+    "file": "./normalized_vector.json"
+  },
+  {
+    "subject": "Maths",
+    "chapter": "Three Dimensional Geometry",
+    "file": "./normalized_3d.json"
+  }
+]

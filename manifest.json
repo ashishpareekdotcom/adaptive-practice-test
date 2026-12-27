@@ -2,22 +2,22 @@
   {
     "subject": "Maths",
     "chapter": "Limits",
-    "file": "./normalized_limits_bank.json"
+    "file": "./limits-normalized.json"
   },
   {
     "subject": "Maths",
     "chapter": "Limits, Continuity & Differentiability",
-    "file": "./normalized_continuity_differentiability.json"
+    "file": "./Continuity-and-Differentiability-Combined.json"
   },
   {
     "subject": "Maths",
     "chapter": "Vector Algebra",
-    "file": "./normalized_vector.json"
+    "file": "./vector_combined.json"
   },
   {
     "subject": "Maths",
     "chapter": "Three Dimensional Geometry",
-    "file": "./normalized_3d.json"
+    "file": "./3d_combined.json"
   },
   {
     "subject": "Physics",

@@ -43,6 +43,11 @@
     "subject": "Physics",
     "chapter": "Magnetic Properties of Matter",
     "file": "./Magnetic Properties of Matter-combined.json"
+  },
+  {
+    "subject": "Chemistry (NEET)",
+    "chapter": "Ionic Equilibrium",
+    "file": "./normalized_ionic_equilibrium.json"
   }
   
 ]

@@ -48,6 +48,16 @@
     "subject": "Chemistry (NEET)",
     "chapter": "Ionic Equilibrium",
     "file": "./normalized_ionic_equilibrium.json"
+  },
+  {
+    "subject": "Chemistry",
+    "chapter": "D & F Block",
+    "file": "./normalized_d_and_f_block.json"
+  },
+  {
+    "subject": "Chemistry",
+    "chapter": "P Block",
+    "file": "./normalized_pblock.json"
   }
   
 ]

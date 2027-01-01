@@ -58,6 +58,11 @@
     "subject": "Chemistry",
     "chapter": "P Block",
     "file": "./normalized_pblock.json"
+  },
+  {
+    "subject": "Chemistry",
+    "chapter": "Electrochemistry",
+    "file": "./normalized_electrochemistry.json"
   }
   
 ]
